@@ -1,73 +1,227 @@
-﻿# Wiroto Labs Web V2
+﻿<p align="center">
+  <a href="https://wiroto-labs-v2.vercel.app">
+    <img src="assets/logo.png" alt="Logo Wiroto Labs" width="150" />
+  </a>
+</p>
 
-## Katalog dan latihan
+<h1 align="center">Wiroto Labs Web V2</h1>
 
-Buka Wiroto-Labs.bat di Windows dengan Python 3 untuk menjalankan katalog di http://127.0.0.1:8096/index.html. Saat menggunakan server lain, ganti bagian sebelum index.html dengan alamat lokal yang dicetak. Katalog memuat 21 modul aktif dan satu simulator servis. Engine Lab memuat dua modul bensin dan dua modul diesel. Papan lama tetap dapat dibuka melalui bench.html.
+<p align="center">
+  <strong>Simulator Laboratorium Otomotif 3D Luring (Offline-Ready)</strong><br />
+  Workbench web interaktif 1 halaman yang mencakup <strong>19 modul praktikum</strong> dalam <strong>4 laboratorium otomotif</strong> (Kelistrikan Bodi, Sistem AC, Mesin &amp; Kelistrikan Mesin, serta Chasis) berbasis Three.js dan Web Audio tanpa bundler maupun CDN eksternal.
+</p>
 
-### Servis virtual AC
+<p align="center">
+  <a href="https://wiroto-labs-v2.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-wiroto--labs--v2.vercel.app-1d4ed8?style=for-the-badge&logo=vercel&logoColor=white&labelColor=18181b" alt="Live Demo" /></a>
+  <img src="https://img.shields.io/badge/Rilis-v2.4.0-18181b?style=for-the-badge&labelColor=333333" alt="Rilis v2.4.0" />
+  <img src="https://img.shields.io/badge/Modul-19%20Modul%20%7C%204%20Lab-18181b?style=for-the-badge&labelColor=333333" alt="19 Modul, 4 Lab" />
+  <img src="https://img.shields.io/badge/Offline--Ready-WebGL%202%20%7C%20Three.js-18181b?style=for-the-badge&labelColor=333333" alt="Offline WebGL 2" />
+  <a href="https://github.com/maulana-mash/Wiroto-Labs-v2/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/Tes%20Otomatis-160%2F160%20Lulus-18181b?style=for-the-badge&logo=githubactions&logoColor=white&labelColor=333333" alt="Status Tes" /></a>
+</p>
 
-Pilih **Mulai servis** atau buka index.html?module=service. Pilih satu dari 12 lembar kerja. Ikuti petunjuk **Berikutnya**, mulai dari sambungan manifold dan pencatatan kondisi awal. Mesin dan A/C dimulai dalam keadaan mati. Setelah kedua katup tertutup, nyalakan mesin lalu A/C untuk pencatatan awal dan ulangi untuk uji performa. Setelah pencatatan awal, keduanya otomatis dimatikan. Alat, katup, pengukuran, massa sistem, timbangan dan tabung recovery memakai keadaan yang sama. Perubahan massa tetap dicatat saat alat dihentikan. Pada kasus kebocoran, perhatikan grafik uji tahan dan gunakan deteksi serta perbaikan sebelum mengulang vakum. Selesai servis, bandingkan hasil awal dan akhir lalu unduh laporan JSON. Laporan memuat nilai, satuan dan riwayat. Percobaan servis tidak disimpan otomatis saat halaman ditutup.
+<p align="center">
+  <a href="#pratinjau-antarmuka">Pratinjau</a> &bull;
+  <a href="#fitur-utama">Fitur Utama</a> &bull;
+  <a href="#katalog-19-modul-praktikum">Katalog Modul</a> &bull;
+  <a href="#cara-menjalankan-secara-lokal">Cara Menjalankan</a> &bull;
+  <a href="#pengujian--pembuatan-ulang-aset">Pengujian</a> &bull;
+  <a href="#arsitektur--tech-stack">Arsitektur</a> &bull;
+  <a href="#kredit--lisensi">Kredit</a>
+</p>
 
-Tampilan aliran dan termal bersifat skematis. X-Ray membuka tampilan rumah kompresor. Semua angka dan durasi merupakan parameter ilustratif pada trainer virtual. Belum divalidasi sebagai spesifikasi kendaraan nyata.
+---
 
-### Kelistrikan mesin
+## Pratinjau Antarmuka
 
-Di Electrical Lab pilih EL01, EL02 atau EL03. Parameter module pada tautan langsung berturut-turut adalah starter, charging dan ignition. Pasang atau lepas lima pasangan kabel yang tersedia dan ubah kendali. Gunakan Demo untuk perbandingan normal. Latihan gangguan memasang kabel dan menyisipkan satu jalur terbuka. Ukur, pilih perbaikan, lalu ukur ulang jalur yang sama untuk verifikasi. Model memakai rangkaian DC ekuivalen. Pada pengapian, energi dihitung pada fase pengisian primer. Animasi model diperlambat agar mudah diamati. Pilih Terurai untuk mengatur jarak dan Fokus bagian untuk mengamati satu kelompok komponen.
+*Seluruh tangkapan layar berikut diambil langsung dari rilis produksi `v2.4.0`.*
 
-### Engine Lab
+<p align="center">
+  <img src="assets/screenshots/desktop-en01-mesin-xray.png" alt="EN01 Trainer Mesin Bensin 4-Silinder Mode X-Ray" width="820" />
+</p>
 
-Buka index.html#lab-2. Pilih Demo untuk melihat mekanisme dalam mode X-Ray, atau pilih Latihan gangguan. Nyalakan mesin, catat pengukuran awal, matikan mesin sebelum perbaikan, lalu nyalakan dan ukur ulang. Semua nilai adalah acuan simulasi. Kecepatan visual hanya mengubah laju animasi.
+<details>
+<summary>Lihat tangkapan layar lainnya (Kelistrikan, Servis AC 3D, Pengapian, Transmisi, Pengaturan &amp; Mobile)</summary>
 
-- EN01 Kijang 5K (?module=k5). Gunakan 900 RPM, beban 20% dan pengapian 8 derajat. Setelah mesin berhenti, gunakan tombol Ke tanda 90 derajat berikutnya untuk menyelaraskan engkol. Putar sampai TMA kompresi silinder 1 atau 4, pilih 0,25 mm dan setel celah. Putar 360 derajat untuk menyetel silinder lainnya. Bandingkan kompresi kedua silinder.
-- EN02 Avanza K3-VE (?module=k3ve). Pada 2.500 RPM dan beban 60%, perhatikan sudut cam masuk, DTC virtual dan durasi pulsa injektor. Setelah memulihkan OCV, tunggu cam mencapai target sebelum verifikasi.
-- EN03 Diesel 2L dan 2L-T (?module=diesel2l). Pilih varian sebelum Latihan gangguan. Tekan Pemanas awal saat mesin dingin, lalu nyalakan mesin. Demo dimulai dengan mesin hangat. Pada 2.500 RPM dan beban 60%, bandingkan tekanan nosel pada 2L atau boost pada 2L-T sebelum dan sesudah tindakan. Gunakan Reset untuk mengganti varian.
-- EN04 2KD-FTV (?module=2kd). Pilih kasus A atau B sebelum Latihan gangguan. Pada 2.500 RPM dan beban 60%, bandingkan target rail, tekanan aktual dan aliran balik. Setelah mencatat hasil dan mematikan mesin virtual, tunggu sampai tombol Konfirmasi 0 MPa aktif. Konfirmasikan untuk membuka pilihan tindakan. Waktu peluruhan dan ambang tekanan hanya berlaku dalam simulasi.
+| Kelistrikan Bodi (`Fig. 00`) | Servis AC 3D (`AC05`) |
+| :---: | :---: |
+| ![Kelistrikan Bodi Fig. 00](assets/screenshots/desktop-kelistrikan.png) | ![Servis AC 3D AC05](assets/screenshots/desktop-ac05-servis.png) |
 
-### Sasis
+| Pengapian &amp; Distributor 3D (`EN04`) | Transmisi Manual 5-Percepatan + R (`CH03`) |
+| :---: | :---: |
+| ![Pengapian dan Distributor EN04](assets/screenshots/desktop-en04-pengapian.png) | ![Transmisi Manual CH03](assets/screenshots/desktop-ch03-transmisi.png) |
 
-Pilih Chassis Lab atau buka index.html dengan parameter ?module=brake, ?module=clutch atau ?module=gearbox. Pada rem, putar cakram dan ubah gaya pedal. Pada kopling, bandingkan putaran masuk dan keluar saat pedal dilepas dan ditekan. Pada transmisi, injak penuh kopling sebelum memilih gigi, lalu lepaskan pedal untuk melihat rasio dan arah putaran. Coba Demo atau pilih Latihan gangguan, catat pengukuran, perbaiki dan ukur ulang.
+| Menu Pengaturan Terpadu (`v2.4.0`) | Tampilan Ponsel (`390 × 844`) |
+| :---: | :---: |
+| ![Menu Pengaturan v2.4.0](assets/screenshots/desktop-pengaturan.png) | <img src="assets/screenshots/mobile-kelistrikan.png" width="220" alt="Tampilan Ponsel Wiroto Labs" /> |
 
-Pilih Terurai untuk mengatur jarak antarbagian. Gunakan Penanda atau daftar Fokus bagian untuk memeriksa komponen. Pedoman model ada di STANDAR-3D.md.
+</details>
 
-### Pemeriksaan tampilan
+---
 
-Buka tests/viewport.html dari server lokal untuk membandingkan ukuran ponsel, tablet dan desktop. FPS yang dicatat adalah frekuensi callback layar halaman uji. Penghitungan geometri dan tekstur berasal dari renderer trainer, bukan pengukuran seluruh memori perangkat.
+## Fitur Utama
 
-## Peluncur khusus
+1. **Workbench 1-Halaman &amp; 19 Modul Terintegrasi:**
+   - Sidebar terpadu mengelompokkan seluruh 19 modul ke 4 laboratorium berurutan (**Kelistrikan** → **Sistem AC** → **Mesin** → **Chasis**) dan dapat dilipat lewat klik logo Wiroto Labs agar ruang kanvas 3D maksimal di desktop maupun ponsel.
+   - Setiap perpindahan modul melakukan pelepasan sumber daya (`dispose()`) penuh sehingga tepat **1 konteks WebGL aktif** per waktu.
 
-Buka Inspeksi-AC.bat di Windows dengan Python 3 terpasang. Jendela terminal menjalankan server lokal sampai ditutup. Alternatifnya, jalankan `python serve.py` lalu buka http://127.0.0.1:8085/ di browser yang mendukung WebGL 2. Halaman bench.html lama membuka Fig. 00 jika tidak ada parameter.
+2. **Simulasi Praktikum Interaktif &amp; Diagnosis Berbasis Bukti:**
+   - **Papan Kelistrikan &amp; AC (`00–06`, `AC01–AC04`):** Pemasangan kabel jumper/buaya dengan validasi panjang, penumpukan pin (*stacking*), Multimeter Digital (`V DC`, `Ω`, Kontinuitas, `A DC`), HUD Manifold Gauge `R-134a`, Inspeksi 3D Multi-View, serta latihan diagnosis `AC04` berskor (`localStorage`).
+   - **Servis AC 3D (`AC05`):** 12 lembar kerja servis (normal, bocor, kurang/lebih isi, fan mati, dll.) dengan pemasangan selang kaku port-ke-port, timbangan digital, pembalikan tabung `R-134a`, proteksi K3 (*backflow* HP &amp; *liquid slugging* LP), uji tahan vakum, dan ekspor laporan JSON manual.
+   - **Ekosistem Mesin &amp; Kelistrikan Mesin 3D (`EN01–EN04`):** Mode X-Ray 4 piston &amp; 8 katup dengan visual pembakaran ruang bakar, pengaitan pinion starter ke *flywheel*, distributor platina buka-tutup mekanis (`0,00–0,90 mm`, sudut dwell, kondensor, kabel busi `S1–S4`), kamera 2-level (`Konteks Mesin` / `Detail Komponen`), dan kurva tegangan pengisian alternator dinamis (`750–4.500 RPM`).
+   - **Chasis 3D (`CH01–CH03`):** Rem hidraulis, kopling manual, dan transmisi manual 5-percepatan + Mundur (`R`) dengan pemilihan roda gigi langsung lewat klik pointer 3D, mode *Utuh / Belah / X-Ray*, *Terurai* (`10%–100%`), serta demo pindah gigi dengan putaran roda poros keluar `1:1`.
 
-Tambahkan `?inspect=ac_compressor`, `?inspect=ac_expansion`, `?inspect=ac_drier` atau `?inspect=ac_pressure` untuk langsung membuka model terkait. Three.js dan model dimuat dari folder lokal. Font dari Google bersifat opsional.
+3. **Menu Pengaturan Terpadu (`v2.4.0`) &amp; Audio Bengkel Hybrid:**
+   - **Penguat Audio Ramah HP + Limiter Lembut:** `DynamicsCompressorNode` (`threshold -14 dB`, `knee 12`, `ratio 6`) menyatukan `workshopAudio.js` (25 efek `soundbank.json` berukuran `252,8 KB` tanpa permintaan `.ogg` terpisah) dan `soundEngine.js` (efek papan kelistrikan/AC) agar lantang di speaker ponsel tanpa pecah.
+   - **Suara Latar &amp; Audio Kustom Luring:** 5 preset prosedural bawaan (*Lofi Warm Rhodes*, *Hujan di Bengkel*, *Chill Study Pad*, *Bengkel Malam*, *Fokus Brown Noise*) serta unggah berkas audio lokal (MP3/WAV/M4A/AAC/FLAC/WEBM, maks. `25 MB`) yang tersimpan permanen di **IndexedDB** perangkat.
+   - **Suasana Ruangan Global, Instruksi Kontekstual &amp; Tentang:** 4 preset suasana ruangan (`Bengkel Kelas TKR`, `Bengkel Mobil`, `Polos Putih`, `Di Lapangan`) tersinkron di seluruh modul, panduan tugas dinamis per modul aktif, serta informasi rilis **Mash Maulana / Mash Project**.
 
-## Mencoba penggerak AC
+4. **100% Offline-Ready &amp; Layar Muat Presisi:**
+   - Seluruh dependensi (Three.js di `vendor/`, `16` model GLB di `assets/models/`, `25` aset audio + `soundbank.json` di `assets/audio/`, dan `9` font `.woff2` SIL OFL di `assets/fonts/`) dimuat lokal tanpa CDN eksternal.
+   - Dilengkapi layar muat *Precision Workshop Dial* (`#wl-boot-loader`) dan transisi ringkas *stage veil* (`#wl-stage-veil`) yang mendukung `prefers-reduced-motion: reduce`.
 
-Saat motor OFF, puli dan poros diam. Saat motor hidup dan A/C OFF, hanya puli yang berputar. Poros mengikuti puli saat kopling magnet terhubung.
+---
 
-1. Pilih AC03 dan klik Demo untuk memasang kabel. Pilih ikon sabuk di bar kamera untuk memusatkan penggerak.
-2. Atur kontak ON, blower 2, A/C ON, termostat COOL (ON), saklar tekanan NORMAL dan motor 1500. Periksa pembacaan poros pada manifold.
-3. Pilih TRIP. Poros berhenti, sedangkan puli mengikuti motor. Pilih OFF pada motor untuk menghentikan keduanya.
-4. Buka Inspeksi 3D. Pilih komponen, fokus bagian, atau centang tampilan terurai. Pada kompresor, coba Bebas dan Terhubung. Demo ini berdiri sendiri. Simulasi rangkaian dijeda selama inspeksi.
+## Katalog 19 Modul Praktikum
 
-Dimensi dan bentuk adalah ilustrasi pendidikan. Putaran visual diperlambat sepuluh kali agar mudah diamati. Angka pada manifold menunjukkan RPM poros dalam simulasi.
+| Kategori | Kode | Nama Modul | Rute Langsung |
+| --- | :---: | --- | --- |
+| **1. Kelistrikan** | `00` | Dasar &amp; Multimeter | `?module=fig00` |
+| | `01` | Sekring &amp; Beban | `?module=fig01` |
+| | `02` | Relay &amp; Klakson | `?module=fig02` |
+| | `03` | Lampu Kota &amp; Rem | `?module=fig03` |
+| | `04` | Lampu Kepala | `?module=fig04` |
+| | `05` | Sein &amp; Hazard | `?module=fig05` |
+| | `06` | Full Trainer Bodi | `?module=fig06` |
+| **2. Sistem AC** | `AC01` | Kelistrikan Blower | `?module=ac01` |
+| | `AC02` | Kelistrikan Clutch | `?module=ac02` |
+| | `AC03` | Full Trainer AC | `?module=ac03` |
+| | `AC04` | Diagnosis AC (6 Kasus Berskor) | `?module=ac04` |
+| | `AC05` | Servis AC 3D (12 Lembar Kerja) | `?module=service` |
+| **3. Mesin** | `EN01` | Trainer Mesin Bensin | `?module=engine_stand` |
+| | `EN02` | Sistem Starter | `?module=starter` |
+| | `EN03` | Sistem Pengisian | `?module=charging` |
+| | `EN04` | Pengapian &amp; Distributor | `?module=ignition` |
+| **4. Chasis** | `CH01` | Rem Hidraulis | `?module=brake` |
+| | `CH02` | Kopling Manual | `?module=clutch` |
+| | `CH03` | Transmisi Manual | `?module=gearbox` |
 
-## Mengubah model
+**Pintasan Tautan Tambahan:**
+- **Inspeksi Komponen 3D Langsung:** `?inspect=ac_compressor`, `?inspect=ac_expansion`, `?inspect=ac_drier`, atau `?inspect=ac_pressure`.
+- **Papan Trainer Lama (Legacy):** `bench.html`.
+- **Pemeriksaan Responsivitas Viewport:** `tests/viewport.html` (melalui server lokal).
+- **Kunci Kontak Standar:** Pada modul mesin, servis, dan chasis, tombol `START [Tahan]` menggunakan mekanisme tekan-dan-tahan (*press and hold*) untuk memutar starter.
 
-Sumber Sculta berada di models. Gunakan satuan mm, pivot origin dan nama bagian dengan awalan kelompok di src/scene/scultaModels.js. Kompresor menghadap +Z dalam koordinat Sculta. Tiga model AC lainnya berdiri pada sumbu Z. Lihat STANDAR-3D.md dan RANCANGAN-P4.md untuk acuan sumbu tiap rakitan. Ekspor menyimpan glTF Y-up dalam meter. Pembaca GLB lokal khusus untuk hasil ekspor datar ini.
+---
 
-Dengan Sculta 0.4.7 dan Node.js 24, jalankan `node tools/build-models.mjs` untuk membuat ulang seluruh GLB di assets/models. Jalankan `node --test --test-isolation=none tests/*.test.js` dari direktori Web V2 untuk menguji aplikasi. Aset siap pakai sudah disertakan.
+## Cara Menjalankan Secara Lokal
 
-## Membaca tampilan terurai
+### Prasyarat
+- **Peramban modern** dengan dukungan **WebGL 2** dan akselerasi grafis aktif.
+- **Python 3** untuk menjalankan server statis lokal (`serve.py`).
+- *(Opsional untuk pengujian &amp; rebuild aset)* **Node.js 24**, **Sculta 0.4.7** (model 3D), dan **FFmpeg** (audio).
 
-Di Inspeksi 3D, centang **Tampilan terurai**. Pada delapan model AC, geser **Jarak antarbagian** antara 10% dan 100%. Pilih label bernomor untuk melihat satu bagian. Pilih label itu lagi atau tekan **Semua** untuk kembali. Kotak **Garis penanda** menyembunyikan garis dan nama tanpa mengubah posisi rakitan.
+### Peluncur Cepat (Windows)
 
-Tampilan perspektif memperlihatkan arah pemasangan. Pada tampak yang menghadap lurus ke sumbu rakitan AC, bagian disajikan berjajar agar permukaannya bisa dibandingkan. Penanda hanya muncul pada permukaan yang terlihat. Putar model atau gunakan daftar fokus untuk melihat bagian yang tertutup.
+| Berkas | Alamat yang Dibuka | Keterangan |
+| --- | --- | --- |
+| `Wiroto-Labs.bat` | `http://127.0.0.1:8096/index.html` | Katalog utama seluruh 19 modul (port tetap agar skor `AC04` tersimpan konsisten) |
+| `Diagnosis-AC.bat` | `http://127.0.0.1:8096/index.html?module=ac04` | Langsung membuka latihan diagnosis 6 kasus `AC04` |
+| `Inspeksi-AC.bat` | `http://127.0.0.1:<port-acak>/index.html?inspect=ac_compressor` | Langsung membuka inspeksi 3D kompresor AC |
 
-## Latihan Diagnosis AC04
+### Menjalankan Manual via Terminal
 
-Buka Diagnosis-AC.bat di Windows dengan Python 3. Peluncur memakai alamat tetap http://127.0.0.1:8096/index.html?module=ac04. Dari menu utama, pilih **4. Diagnosis** lalu **AC04 Diagnosis AC**.
+```powershell
+# Default port 8085 (atau tetapkan PORT=8096 agar konsisten dengan peluncur .bat)
+$env:PORT = '8096'
+python serve.py --open
+```
 
-Setiap kasus memakai rangkaian AC03 yang sudah terpasang dengan satu kontak terbuka. Setiap kasus dimulai dengan mesin mati. Pilih **Nyalakan mesin dan A/C** untuk memakai kondisi uji. Saklar dan kabel dikunci selama latihan. Pilih salah satu dari enam kontak untuk memasang probe voltmeter virtual. Hasil di panel menunjukkan besar beda tegangan. Saat mengukur relay, bandingkan tegangan koil 85–86 dengan beda tegangan kontak 30–87.
+---
 
-Pilih **Perbaiki** pada kontak yang dicurigai lalu **Ukur ulang dan verifikasi**. Simulasi memeriksa beda tegangan di bawah 0,20 V, blower kecepatan 2, kipas aktif, dan kompresor memompa pada 1.500 RPM. Semua angka ini khusus untuk skenario latihan virtual.
+## Pengujian &amp; Pembuatan Ulang Aset
 
-Nilai awal 100. Setiap kontak berbeda yang salah dipilih untuk diperbaiki mengurangi 10 poin. Petunjuk mengurangi 10 poin sekali per kasus. Klik **Nilai** untuk melihat rekap. Nilai terbaik disimpan setelah verifikasi di browser dan alamat server yang sama, termasuk nomor port. Jika penyimpanan diblokir, nilai hanya bertahan selama halaman terbuka. Berpindah kasus memulai ulang percobaan yang belum selesai.
+### Suite Pengujian Otomatis (Node.js 24)
+```powershell
+node --test --test-isolation=none tests/*.test.js
+```
+Mencakup **160 pengujian** (0 gagal pada `v2.4.0`): rangkaian kelistrikan &amp; AC, diagnosis `AC04`, servis `AC05`, mesin `EN01–EN04`, chasis `CH01–CH03`, kinematika &amp; dimensi `14` model GLB Sculta, `soundbank.json` &amp; layar muat, penyimpanan audio kustom &amp; modal pengaturan, hingga kepatuhan `0` emoji Unicode dan bebas URL CDN.
+
+### Pembuatan Ulang Aset 3D &amp; Audio *(Opsional)*
+Aset siap pakai sudah tersedia di repositori. Jalankan hanya bila memodifikasi berkas sumber:
+
+```powershell
+# Bangun ulang seluruh GLB dari folder models/*.sculta (Sculta 0.4.7 + Node.js 24)
+node tools/build-models.mjs
+
+# Bangun ulang satu model tertentu saja
+node tools/build-models.mjs ch_brake
+
+# Bangun ulang 25 berkas audio bengkel .ogg (FFmpeg lokal)
+node tools/build-audio.mjs
+```
+
+---
+
+## Arsitektur &amp; Tech Stack
+
+- **Frontend:** Vanilla ES Modules (`index.html`, tanpa bundler), CSS custom properties responsif (`src/styles/*.css`), font luring SIL OFL (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono` di `assets/fonts/`).
+- **Grafis 3D:** Three.js lokal (`vendor/`), WebGL 2, pemuat GLB datar kustom (`src/scene/glbLoader.js`), `16` aset `.glb` (`15,5 MB` — `14` model rakitan Sculta + `trainer_ac.glb` + `trainer_bensin.glb`), sistem penanda permukaan (`partMarkers.js`).
+- **Audio &amp; Penyimpanan Lokal:** Web Audio API dengan `DynamicsCompressorNode`, `soundbank.json` (`25` efek terenkode Base64 `OggS`, `252,8 KB`), `localStorage` untuk preferensi &amp; skor `AC04`, serta **IndexedDB** untuk berkas audio kustom pengguna.
+- **CI/CD &amp; Hosting:** Static zero-build deployment di **Vercel** (`vercel.json` + `.vercelignore`) dan **GitHub Actions** (`.github/workflows/ci.yml`, kompatibel dengan repositori Git SHA-256).
+
+```mermaid
+flowchart LR
+  UI["index.html + src/start.js"] --> Shell["src/shell.js (19 Modul / 4 Lab)"]
+  UI --> Settings["src/ui/settingsModal.js"]
+  UI --> Loader["src/ui/loadingScreen.js"]
+  Shell --> Board["src/app.js (Papan 00-06 & AC01-AC04)"]
+  Shell --> NonBoard["src/workbench.js (AC05, EN01-EN04, CH01-CH03)"]
+  Board --> Core["src/core/ (Solver & Simulasi)"]
+  NonBoard --> Core
+  Board --> Scene["src/scene/ (1 Kanvas WebGL 2)"]
+  NonBoard --> Scene
+  Settings --> Audio["src/audio/ (soundbank.json + IndexedDB)"]
+  Scene --> Assets["assets/models/*.glb (16 GLB Lokal)"]
+```
+
+### Struktur Direktori Utama
+
+```text
+.
+├── assets/
+│   ├── audio/          # 25 efek .ogg + paket tunggal soundbank.json
+│   ├── fonts/          # 9 font .woff2 SIL OFL (offline)
+│   ├── models/         # 16 model 3D .glb (14 Sculta + 2 trainer)
+│   ├── screenshots/    # Tangkapan layar dokumentasi README
+│   └── logo.png        # Emblem resmi Wiroto Labs
+├── models/             # Berkas sumber parametrik .sculta (mm)
+├── src/
+│   ├── audio/          # workshopAudio.js, soundEngine.js, customAudioStore.js
+│   ├── core/           # Mesin simulasi, solver, lingkungan, & instructionsData.js
+│   ├── scene/          # Renderer Three.js, rig mekanis, GLB loader, & partMarkers
+│   ├── styles/         # Gaya UI, workbench, loader, settings, & fonts.css
+│   ├── ui/             # loadingScreen.js & settingsModal.js
+│   └── *.js            # Router start.js, shell.js, workbench.js, & modul lab
+├── tests/              # 21 suite tes Node.js + viewport.html
+├── tools/              # build-models.mjs, build-audio.mjs, phase0-setup.mjs
+├── vendor/             # Bundel lokal Three.js & addons
+├── .github/workflows/  # CI GitHub Actions (SHA-256 compatible)
+├── serve.py            # Server HTTP lokal Python 3 (MIME .glb, .woff2, .ogg)
+├── vercel.json         # Konfigurasi deployment statis & cache header Vercel
+└── *.bat               # Peluncur cepat Windows
+```
+
+---
+
+## Catatan Edukatif
+
+Seluruh angka simulasi (tegangan, arus, tekanan, suhu, massa refrigeran, sudut *dwell*, waktu peluruhan, maupun rasio dinamika) serta perlambatan animasi dirancang untuk **ilustrasi pembelajaran di laboratorium** dan bukan spesifikasi teknis terkalibrasi untuk kendaraan nyata.
+
+---
+
+## Kredit &amp; Lisensi
+
+- **Pengembang:** Mash Maulana
+- **Induk Proyek:** Mash Project
+- **Versi Aktif:** `v2.4.0`
+- **Lisensi:** Belum disertai berkas `LICENSE` terpisah. Hak cipta kode sumber dan aset proyek berada pada pengembang (**Mash Maulana / Mash Project**), sedangkan font di `assets/fonts/` mengikuti lisensi sumber terbukanya (**SIL Open Font License**).
