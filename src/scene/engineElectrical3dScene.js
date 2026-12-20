@@ -206,7 +206,7 @@ function buildWireRoutes(jobId, pts) {
 
 export async function engineElectrical3dScene(host, trainer, options, callbacks = {}) {
   const jobId = trainer.job.id;
-  const rawEngine = await loadStandardGlb('../../assets/models/trainer_bensin.glb');
+  const rawEngine = await loadStandardGlb('../../assets/models/trainer_bensin.glb?v=2');
   if (!host.isConnected) return null;
 
   let detailSculta = null;

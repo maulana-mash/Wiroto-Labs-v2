@@ -56,7 +56,7 @@ function wrapAroundLocalCenter(obj) {
 }
 
 export async function engineStandScene(host, getBench, callbacks = {}) {
-  const rawModel = await loadStandardGlb('../../assets/models/trainer_bensin.glb');
+  const rawModel = await loadStandardGlb('../../assets/models/trainer_bensin.glb?v=2');
   if(!host.isConnected)return null;
   const studio = mountStudio(host, (camera, controls) => {
     camera.position.set(-.58,.34,1).setLength(Math.max(13.5,15.6/camera.aspect)).add(new THREE.Vector3(0,2.54,0));
