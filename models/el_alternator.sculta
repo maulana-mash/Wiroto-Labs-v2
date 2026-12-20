@@ -1,0 +1,37 @@
+# Automotive 3-phase alternator with hollow stator & claw-pole rotor in mm. Shaft axis +Z.
+pivot("origin")
+
+# --- 1. STATOR, VENTED DIE-CAST HOUSING, RECTIFIER/REGULATOR & B+ TERMINAL ---
+# Hollow laminated stator core (bore R=42 mm gives 3 mm air gap around claw-pole rotor)
+housing_coils = pipe(60,42,60,segs=48) | mat("copper",color=(.92,.40,.12),metallic=0.65,roughness=.32)
+housing_windings = torus(50,6.5,segs=36,rings=10) | move(0,0,33) | array(2,(0,0,-66)) | mat("copper",color=(.92,.40,.12),metallic=0.65,roughness=.32)
+# Rear slip-ring end frame with bearing bore (R=11 mm clear of shaft)
+housing_rear = pipe(54,11,18,at=(0,0,-52),segs=36) | mat("black",color=(.06,.10,.15),metallic=0.09,roughness=.32)
+housing_shell = pipe(67,61,8,at=(0,0,-38),segs=56) | array(2,(0,0,76)) | mat("alloy",color=(.76,.82,.89),metallic=0.65,roughness=.32)
+housing_fins = box(7,7,74,at=(64,0,0)) | bevel(vertical,2,segs=2) | radial(24,r=0) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+_slot = box(27,11,13,at=(45,0,43)) | bevel(vertical,4,segs=2) | radial(16,r=0)
+housing_face = pipe(66,17,8,at=(0,0,43),segs=64) | cut(_slot) | mat("alloy",color=(.76,.82,.89),metallic=0.65,roughness=.32)
+housing_bearing = pipe(25,10.4,9,at=(0,0,48),segs=40) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+housing_bracket = box(27,28,65,at=(76.5,0,0)) | bevel(vertical,6,segs=2) | cut(cyl(7,72,at=(77,0,0),segs=16)) | radial(2,r=0) | rot(0,0,18) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+housing_B = cyl(5,26,at=(41,0,-70),segs=16) | add(cyl(10,8,at=(41,0,-68),segs=6)) | mat("copper",color=(.92,.40,.12),metallic=0.65,roughness=.32)
+housing_insulator = pipe(12,5.3,7,at=(41,0,-62),segs=24) | mat("red",color=(.84,.1,.07),metallic=0.09,roughness=.32)
+housing_regulator = box(31,24,17,at=(-35,0,-64)) | bevel(vertical,3,segs=2) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+housing_screws = cyl(4,4,at=(0,0,49),segs=6) | radial(4,r=28) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+
+# --- 2. CLAW-POLE ROTOR, FIELD WINDING, SLIP RINGS, COOLING FAN & MULTI-RIB PULLEY ---
+rotor_shaft = cyl(10,144,at=(0,0,16),segs=28) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+# Internal field coil spool + interlocking N/S claw-pole rotor fingers (visible in Exploded view!)
+rotor_field = pipe(29,10.3,30,at=(0,0,0),segs=36) | mat("copper",color=(.92,.40,.12),metallic=0.65,roughness=.32)
+_pole_plate = pipe(38,10.3,6,at=(0,0,18),segs=36) | add(pipe(38,10.3,6,at=(0,0,-18),segs=36))
+_claw_a = extrude2d([(31,-6),(38,-5),(38,5),(31,6)],-12,18) | radial(6,r=0)
+_claw_b = extrude2d([(31,-6),(38,-5),(38,5),(31,6)],-18,12) | radial(6,r=0) | rot(0,0,30)
+rotor_claws = _pole_plate | add(_claw_a) | add(_claw_b) | mat("iron",color=(.28,.35,.43),metallic=0.72,roughness=.30)
+# Twin copper slip rings at rear of rotor shaft
+rotor_sliprings = pipe(14,10.3,4,at=(0,0,-46),segs=28) | array(2,(0,0,-6)) | mat("copper",color=(.92,.40,.12),metallic=0.68,roughness=.26)
+# External cooling fan blades, hub, multi-rib serpentine pulley & nut
+rotor_fan = box(25,4,7,at=(43,0,53)) | rot(0,0,12) | radial(12,r=0) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+rotor_hub = pipe(30,10.3,4,at=(0,0,56),segs=36) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+rotor_pulley = pipe(24,10.3,22,at=(0,0,69),segs=48) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+rotor_grooves = pipe(28,24.2,2.4,at=(0,0,59.5),segs=48) | array(5,(0,0,4.8)) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+rotor_nut = cyl(15,8,at=(0,0,84),segs=6) | mat("alloy",color=(.76,.82,.89),metallic=0.65,roughness=.32)
+rotor_mark = box(4,10,2,at=(0,19,82)) | mat("gold",color=(.9,.64,.24),metallic=0.65,roughness=.32)

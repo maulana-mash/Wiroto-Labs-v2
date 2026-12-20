@@ -1,0 +1,251 @@
+/* Shared workshop chrome. Main.css owns the V1 type, palette and controls. */
+body.labs,body.labs #lab-workspace{overflow:hidden;font:inherit;color:var(--ink-900)}
+body .app-layout{height:100dvh}
+body .workbench-main{height:100%;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+body .sidebar{min-width:0}
+.sidebar-collapsed .sidebar{visibility:hidden}
+body .sidebar-reopen{top:6px;left:8px;height:34px;z-index:70}
+body .sidebar-reopen-logo{height:21px;width:21px}
+body .topbar{min-height:47px}
+body .topbar .title-group{flex:1;min-width:0}
+body .workshop .module-title{font:800 14px/1.35 var(--font-display);letter-spacing:-.015em}
+.workshop .global-env-label{display:none}
+.workshop .status-pill{margin-right:10px;max-width:158px;overflow:hidden}
+.workshop .status-pill>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.workshop .btn[aria-expanded=true],.hud-panel .btn:is([aria-pressed=true],[aria-selected=true]){color:#fff;background:var(--ink-900);border-color:var(--ink-900)}
+.workshop #svc-model{position:absolute;inset:0;height:auto;overflow:hidden}
+.workshop #svc-model canvas{display:block;width:100%;height:100%}
+
+/* Floating workshop HUD surfaces — aligned with V1 precision palette */
+.hud-panel,.hud-telemetry,.hud-dock,.dx-drawer{position:absolute;z-index:6;background:rgba(255,255,255,.96);box-shadow:var(--shadow-float);border-radius:var(--radius);border:1px solid var(--border-ink);font:500 12px/1.4 var(--font-sans);color:var(--ink-900)}
+.hud-dock{display:flex;gap:3px;top:10px;left:12px;padding:3px;box-shadow:var(--shadow-hard)}
+.hud-dock .btn{min-height:28px;padding:4px 9px;font-size:11.5px}
+.hud-panel{top:52px;left:12px;width:312px;max-height:calc(100% - 64px);display:flex;flex-direction:column;overflow:hidden}
+.hud-heading{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--bg-panel);border-bottom:1px solid var(--border-subtle)}
+.hud-panel h2{font:800 12.5px/1.3 var(--font-display);letter-spacing:-.015em;color:var(--ink-900)}
+.hud-panel .icon-btn{width:24px;height:24px}
+.hud-panel> :is(.svc-log,.svc-work,.view-settings){display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:9px 10px;min-height:0}
+
+/* Low-specificity reset using :where() so grid utilities below always win cleanly */
+.hud-panel :where(.svc-card,.svc-mass,.svc-ignition-bar,.svc-inspect-bar,.svc-log .svc-card:first-child){display:block;background:none;border:none;border-radius:0;margin:0;padding:0;color:inherit;overflow:visible}
+.hud-panel .svc-card+.svc-card,.hud-panel .svc-card:not(:first-child),.hud-panel .svc-mass{border-top:1px solid var(--border-subtle);margin-top:8px;padding-top:8px}
+.hud-panel .view-settings .svc-card,.hud-panel .view-settings .svc-inspect-bar,.hud-panel .view-settings .ch-options{margin-top:7px;padding-top:7px;border-top:1px solid var(--border-subtle)}
+.hud-panel .view-settings .ch-options{display:grid;grid-template-columns:1fr;gap:2px}
+.hud-panel .svc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.hud-panel .svc-row+.svc-row{margin-top:7px;padding-top:7px;border-top:1px solid var(--border-subtle)}
+
+/* Compact workshop controls */
+.hud-panel .btn{white-space:normal;height:auto;min-height:27px;padding:4px 8px;line-height:1.25;min-width:0;font-size:11.5px;border-radius:7px}
+.hud-panel .btn:disabled{opacity:.48;cursor:default}
+.hud-panel .btn.recommended{background:#fef08a;color:#713f12;border-color:#d6bf54;font-weight:700}
+.hud-panel .svc-modes{display:flex;gap:4px;flex-wrap:wrap;padding:0;margin:0}
+.hud-panel .svc-modes .btn:not([aria-pressed=true]){background:#fff;color:var(--ink-900);border-color:var(--border-strong)}
+.hud-panel .svc-modes b{width:100%;font:700 11px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500);margin-bottom:2px}
+.hud-panel .svc-card p,.hud-panel p,.hud-panel .ch03-hint,.hud-panel .panel-hint{font-size:11.5px;color:var(--ink-700);line-height:1.4;margin:4px 0}
+.hud-panel .svc-coach,.hud-panel [role=status]{margin:6px 0;padding:7px 9px;border-radius:7px;background:#eff6ff;border:1px solid #dbeafe;color:#1e40af;font-size:11.5px;line-height:1.4}
+.hud-panel .svc-coach p{margin:3px 0 0;color:inherit}
+.hud-panel .warning,.hud-panel .is-err{color:#b91c1c}
+.hud-panel .ch03-inline-status.is-ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.hud-panel .ch03-inline-status.is-err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+
+/* Labels, inputs, selects & range sliders */
+.hud-panel label{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;justify-content:space-between;font:700 11.5px/1.3 var(--font-display);margin:5px 0;color:var(--ink-700);width:100%}
+.hud-panel .svc-job-pick{margin:0 0 7px}
+.workshop .hud-panel input,.workshop .hud-panel select{min-width:0;max-width:100%;flex:1;font:600 11.5px/1.25 var(--font-display);border:1px solid var(--border-strong);border-radius:7px;background:var(--bg-card);color:var(--ink-900);padding:4px 8px;min-height:28px;box-shadow:0 1px 2px rgba(15,23,42,.05);accent-color:var(--accent-blue);transition:border-color .14s ease,background-color .14s ease,box-shadow .14s ease}
+.workshop .hud-panel select:hover:not(:disabled),.workshop .hud-panel input:hover:not(:disabled){background:#f8fafc;border-color:rgba(15,23,42,.42);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.workshop .hud-panel select:focus-visible,.workshop .hud-panel input:focus-visible{outline:none;border-color:var(--ink-900);box-shadow:0 0 0 2px rgba(15,23,42,.14)}
+.workshop .hud-panel input[type=range]{padding:0;min-height:20px;min-width:72px;border:0;background:transparent;box-shadow:none}
+.workshop .hud-panel input[type=range]:hover,.workshop .hud-panel input[type=range]:focus-visible{background:transparent;box-shadow:none}
+
+/* Custom precision dropdown matching Wiroto Labs .env-menu (Chromium base-select + native fallback) */
+@supports (appearance: base-select){
+  .workshop .hud-panel select,
+  .workshop .hud-panel select::picker(select){appearance:base-select}
+  .workshop .hud-panel select{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px 4px 9px}
+  .workshop .hud-panel select::picker-icon{color:var(--ink-500);font-size:10px;margin-left:auto;transition:transform .18s cubic-bezier(.22,1,.36,1),color .14s ease}
+  .workshop .hud-panel select:open::picker-icon{transform:rotate(180deg);color:var(--ink-900)}
+  .workshop .hud-panel select::picker(select){background:var(--bg-card);border:1.5px solid var(--border-ink);border-radius:9px;padding:4px;margin-top:4px;box-shadow:var(--shadow-float);color:var(--ink-900);font:600 11.5px/1.3 var(--font-display);min-width:anchor-size(width);max-height:260px;overflow-y:auto}
+  .workshop .hud-panel select option{padding:6px 9px;border-radius:6px;color:var(--ink-900);background:transparent;display:flex;align-items:center;gap:6px;cursor:pointer;transition:background-color .12s ease,color .12s ease}
+  .workshop .hud-panel select option:hover,.workshop .hud-panel select option:focus-visible{background:var(--bg-paper);outline:none}
+  .workshop .hud-panel select option:checked{background:var(--ink-900);color:#fff;font-weight:700}
+  .workshop .hud-panel select option:disabled{color:var(--ink-500);opacity:.48}
+  .workshop .hud-panel select option::checkmark{order:2;margin-left:auto;font-size:11px;color:inherit}
+}
+
+.hud-panel .ch-range{display:grid;grid-template-columns:86px 1fr 62px;gap:6px;align-items:center;margin:5px 0}
+.hud-panel .ch-range output{text-align:right;font:600 11px var(--font-mono);color:var(--accent-blue);white-space:nowrap}
+
+/* Precision 4-position ignition segmented bar */
+.hud-panel .svc-drive{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.hud-panel .svc-drive>span{margin-left:0;font-size:11px;color:var(--ink-500);line-height:1.3}
+.workshop .hud-panel .ign-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.9fr);gap:4px;width:100%;padding:5px;border-radius:9px;background:var(--bg-paper);border:1px solid var(--border-ink);margin:0}
+.workshop .hud-panel .ign-switch .ign-label{grid-column:1 / -1;margin:0;padding:0 2px 2px;font:700 10px/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-500)}
+.workshop .hud-panel .ign-switch button{width:100%;min-width:0;height:28px;min-height:28px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 var(--font-display);white-space:nowrap;border-radius:7px;border:1px solid var(--border-ink);background:var(--bg-card);color:var(--ink-900);box-shadow:0 1px 2px rgba(15,23,42,.05);touch-action:none}
+.workshop .hud-panel .ign-switch button:hover:not(:disabled):not([aria-pressed=true]){background:#f8fafc;border-color:var(--border-strong)}
+.workshop .hud-panel .ign-switch button[aria-pressed=true]{background:var(--ink-900);border-color:var(--ink-900);color:#fff;box-shadow:0 2px 5px rgba(15,23,42,.18)}
+.workshop .hud-panel .ign-switch .ign-start-btn{position:relative;overflow:hidden;min-width:0;background:#fffbeb;border-color:rgba(180,83,9,.36);color:#92400e}
+.workshop .hud-panel .ign-switch .ign-start-btn:hover:not(:disabled){background:#fef3c7;border-color:rgba(180,83,9,.54)}
+.workshop .hud-panel .ign-switch .ign-start-btn:disabled{background:#f1f5f9;border-color:var(--border-subtle);color:var(--ink-500);opacity:.72;box-shadow:none}
+.workshop .hud-panel .ign-switch .ign-start-btn span{margin-left:0;color:inherit;position:relative;z-index:1}
+.workshop .hud-panel .ign-switch .ign-start-btn .ign-progress{position:absolute;left:0;bottom:0;height:3.5px;width:0%;background:#f59e0b;z-index:2}
+.workshop .hud-panel .ign-switch .ign-start-btn.is-cranking{background:#b45309 !important;border-color:#92400e !important;color:#fff !important}
+.workshop .hud-panel .ign-switch .ign-start-btn.is-cranking .ign-progress{background:#fde047}
+
+/* Compact 2x2 mass & vacuum metric grid (AC05) */
+.workshop .hud-panel .svc-mass{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-top:6px;margin-top:6px}
+.hud-panel .svc-mass>div{padding:4px 7px;border:1px solid var(--border-subtle);border-radius:7px;background:var(--bg-panel);display:block;line-height:1.2}
+.hud-panel .svc-mass small{display:block;font:700 9.5px/1.15 var(--font-display);color:var(--ink-500);margin:0 0 1px;text-transform:uppercase;letter-spacing:.03em}
+.hud-panel .svc-mass strong{font:700 13px/1.15 var(--font-mono);color:var(--ink-900)}
+
+/* Compact AC05 manifold, hose cards, valves & actions */
+.hud-panel .svc-manifold-head{margin-bottom:5px}
+.hud-panel .svc-manifold-head h2{white-space:nowrap}
+.hud-panel .cylinder-btn{padding:2px 7px;min-height:24px;font-size:10.5px;white-space:nowrap}
+.hud-panel .hose-cards-grid{display:grid;grid-template-columns:1fr;gap:4px;margin:0}
+.hud-panel .hose-card{padding:4px 6px;border-radius:7px;border:1px solid var(--border-subtle);background:var(--bg-panel);display:grid;gap:3px}
+.hud-panel .hose-card-head{margin:0;gap:5px;font-size:11px}
+.hud-panel .hose-status{font-size:10.5px}
+.hud-panel .hose-actions{display:flex;flex-wrap:wrap;gap:3px}
+.hud-panel .hose-actions .btn{flex:1 1 0;min-height:23px;padding:2px 5px;font-size:10.5px;white-space:nowrap}
+.hud-panel .hose-actions .hose-detach{flex:0 0 auto;padding:2px 7px}
+.hud-panel .svc-valves-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:5px 0 0}
+.hud-panel .svc-valves-row .svc-dose{grid-column:1 / -1;margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+.hud-panel .svc-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid var(--border-subtle)}
+.hud-panel .svc-ops .btn{min-height:24px;padding:3px 6px;font-size:10.5px}
+
+/* Compact AC05 Progres checklist & table */
+.hud-panel #step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin:6px 0;padding:0;list-style:none;font-size:11px}
+.hud-panel #step-list li{gap:5px;line-height:1.25}
+.hud-panel #step-list span{width:18px;height:18px;font-size:10px;flex-shrink:0}
+.hud-panel #svc-status{margin:5px 0;padding:5px 8px;font-size:11.5px}
+.hud-panel #compare table{margin:5px 0 7px;font-size:11px}
+.hud-panel #compare th,.hud-panel #compare td{padding:3.5px 2px}
+.hud-panel #report{margin-bottom:6px}
+.hud-panel details{margin-top:5px}
+.hud-panel summary{cursor:pointer;font-size:11px;padding-top:5px}
+.hud-panel #events{max-height:135px;font-size:11px;line-height:1.5;padding-left:16px}
+
+/* EN01 Engine Stand: 4-col indicator lamps + compact cycle & speed row */
+.hud-panel .en-speed-row h2{white-space:nowrap}
+.hud-panel .en-speed-label{width:auto;margin:0;gap:5px;font-size:11px;flex-shrink:0}
+.hud-panel .en-speed-label select{width:70px;flex:none;padding:3px 5px;min-height:26px}
+.hud-panel .en-lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0}
+.hud-panel .en-lamps span{padding:4px 3px;border-radius:6px;font:700 10.5px/1.2 var(--font-mono);text-align:center}
+.hud-panel .en-cycle{gap:4px;margin-top:5px}
+.hud-panel .en-cycle>div{padding:5px 3px;border-radius:6px}
+.hud-panel .en-cycle b{font-size:11px;margin-top:2px}
+.hud-panel .en-cycle span{font-size:10px}
+.hud-panel .en-sub-meta{font:600 10.5px/1.2 var(--font-mono);color:var(--accent-blue);background:#eff6ff;border:1px solid #dbeafe;padding:2px 6px;border-radius:99px;white-space:nowrap}
+.hud-panel .cap-seg-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
+.hud-panel .cap-seg-row .btn{min-height:25px;padding:3px 4px;font-size:10.5px}
+.hud-panel .plug-wire-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:5px 0 0}
+.hud-panel .plug-wire-grid .btn{min-height:26px;padding:3px 4px;font-size:10.5px;font-family:var(--font-mono);font-weight:700}
+.hud-panel .plug-wire-grid .btn[aria-pressed=false]{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.hud-panel .view-level-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 6px}
+.hud-panel .view-level-row .btn{min-height:27px;padding:4px 6px;font-size:11px;font-weight:700}
+.hud-panel .el-cond-btn{width:100%;min-height:26px;margin-top:4px;font-size:11px}
+.hud-panel .el-cond-btn[aria-pressed=false]{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.hud-panel .el-sub-label{display:block;font:700 10.5px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500);margin:5px 0 2px}
+
+/* EL01–EL03 Electrical: full-width key action + tight wire & probe rows */
+.hud-panel .el-head-row{margin-bottom:6px}
+.hud-panel .el-wire-count{font:600 10.5px var(--font-mono);color:var(--ink-500);background:var(--bg-paper);padding:2px 6px;border-radius:99px;border:1px solid var(--border-subtle)}
+.hud-panel .el-main-key{width:100%;min-height:31px;font-weight:700;margin-bottom:4px;touch-action:none}
+.hud-panel #wires{gap:4px;margin-top:4px}
+.hud-panel :is(.power-probe,#wires button){display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;width:100%}
+.hud-panel .power-probe{margin:4px 0}
+.hud-panel .power-probe button:first-child{flex:1;justify-content:space-between}
+.hud-panel #wires button{min-height:27px;padding:4px 7px;font-size:11px}
+
+/* CH01–CH02 Brake & Clutch */
+.hud-panel .ch-buttons{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+.hud-panel .ch-buttons button{flex:1 1 0}
+.hud-panel .ch-zoom-btn{width:100%;margin-top:5px}
+.hud-panel .dx-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 0}
+.hud-panel .dx-compare span{padding:7px 9px;border-radius:7px;font-size:11px}
+.hud-panel .dx-compare b{font-size:14px;margin-top:2px}
+
+/* CH03 Gearbox 3D */
+.hud-panel .ch03-tabs{display:flex;gap:4px;margin:0 0 7px}
+.hud-panel .ch03-tabs .btn{flex:1}
+.hud-panel .ch03-target-row{margin-bottom:5px}
+.hud-panel .ch03-target-row h2{white-space:nowrap}
+.hud-panel .ch03-target-row select{max-width:176px}
+.hud-panel #gb-validate{flex:2.2 1 auto;white-space:nowrap}
+.hud-panel .flow-trace-strip{min-height:34px;margin:5px 0;padding:6px 8px;gap:4px;font-size:11px;border-radius:7px}
+.hud-panel .flow-trace-strip span{padding:2px 6px;font-size:10.5px}
+.hud-panel .flow-trace-strip span b{width:15px;height:15px;font-size:10px}
+.hud-panel .ch03-part-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.hud-panel .ch03-part-grid .btn{min-height:26px;padding:4px 6px;font-size:10.5px}
+.hud-panel .ch03-diag-list{margin:5px 0 0;padding-left:16px;font-size:11px;gap:3px}
+.hud-panel .ch03-history{margin-top:5px;font-size:11px}
+.hud-panel table{width:100%;text-align:left;font-size:11px;border-collapse:collapse}
+.hud-panel td,.hud-panel th{padding:4px;border-bottom:1px solid var(--border-subtle)}
+.hud-panel a{display:block;margin:5px 0;color:var(--accent-blue)}
+
+/* Bottom Telemetry HUD */
+.hud-telemetry{bottom:12px;left:50%;transform:translateX(-50%);width:min(590px,calc(100% - 28px));overflow:hidden;pointer-events:none}
+.workshop #mode-note{padding:5px 10px;line-height:1.35;text-align:center;background:var(--bg-panel);font-size:11px;color:var(--ink-700);border-bottom:1px solid var(--border-subtle)}
+.hud-telemetry .svc-readings{background:#fff;color:var(--ink-700);padding:6px 0;text-align:center;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hud-telemetry .svc-readings>div{padding:0 4px;border-color:var(--border-subtle);overflow-wrap:anywhere}
+.hud-telemetry .svc-readings small{color:var(--ink-500);font:700 10px/1.2 var(--font-display);margin-bottom:1px}
+.hud-telemetry .svc-readings strong{font:700 14.5px/1.2 var(--font-mono);color:var(--ink-900)}
+
+.workshop .stage{container-type:inline-size}
+@container (min-width:740px){
+  .stage:not([data-panel=""]) .hud-telemetry{left:calc(50% + 164px);width:min(570px,calc(100% - 356px))}
+}
+@container (max-width:739px){
+  .hud-panel{top:auto;left:8px;bottom:102px;width:calc(100% - 16px);max-height:min(44%,360px)}
+  .hud-dock{top:8px;left:8px}
+  .hud-telemetry{width:calc(100% - 16px);bottom:8px}
+  .hud-telemetry .svc-readings strong{font-size:12px}
+  .workshop #mode-note{font-size:10px;padding:4px}
+}
+
+.dx-drawer{display:none;top:10px;left:10px;width:min(335px,calc(100% - 20px));overflow:hidden}
+.diagnosing .dx-drawer{display:block}
+.dx-drawer:not([open]){width:auto}
+.dx-drawer summary{font:700 12px var(--font-display);padding:9px 12px;cursor:pointer}
+.diagnosing .dx-drawer #diagnosis-panel{display:block;max-height:calc(100dvh - 186px);padding:10px;overflow:auto}
+.diagnosing .stage:has(.dx-drawer[open]) #scene-canvas-container{left:355px}
+
+@media(max-width:960px){
+  body .app-layout,body:not(.diagnosing) .app-layout,body.sidebar-collapsed .app-layout{display:block;height:100dvh}
+  body .sidebar,body:not(.diagnosing) .sidebar{position:fixed;inset:0 auto 0 0;width:242px;flex-direction:column;display:flex;align-items:stretch;z-index:100;box-shadow:var(--shadow-float);overflow:hidden}
+  body:not(.diagnosing) .sidebar .brand,body .sidebar .brand{display:block}
+  body:not(.diagnosing) .sidebar .module-nav,body .sidebar .module-nav{display:flex;flex:1;min-height:0;flex-direction:column;align-items:stretch;overflow:auto;padding:10px}
+  body:not(.diagnosing) .sidebar .nav-group{display:flex}
+  body:not(.diagnosing) .sidebar :is(.nav-section,.nav-section-list){flex-direction:column;align-items:stretch}
+  body.sidebar-collapsed .workbench-main .topbar{padding-left:86px;gap:5px}
+  .topbar .action-group .btn{padding:5px}
+  .topbar .action-group .btn span,.workshop .status-pill{display:none}
+  .workshop .topbar .action-group{margin-left:auto}
+  body .workbench-main .topbar .title-group{min-width:98px}
+  .diagnosing .dx-drawer{top:42px}
+  .diagnosing .stage:has(.dx-drawer[open]) #scene-canvas-container{left:0}
+  .diagnosing .dx-drawer #diagnosis-panel{max-height:calc(100dvh - 230px)}
+  .diagnosing .dx-drawer[open]{z-index:45}
+}
+@media(max-width:540px){
+  body .workshop .topbar{flex-wrap:wrap;padding-bottom:6px}
+  body .workshop .topbar .title-group{flex-basis:100%;min-height:30px}
+  .workshop .topbar .action-group{margin-left:-78px;flex:1;justify-content:space-between}
+  .workshop .topbar .action-group .btn span:not(.global-env-label){display:inline}
+  .workshop .topbar .action-group .btn{font-size:10px;padding:4px;gap:3px}
+}
+@media(max-width:365px){.workshop .topbar .action-group .btn svg{display:none}}
+
+/* Keep the board's switch rows reachable beside the camera and instrument HUDs. */
+.stage .switch-row{flex-wrap:wrap}
+.stage .switch-widget{flex:none}
+.stage .switch-bar{max-width:calc(100% - 248px)}
+.stage .manifold-hud{bottom:var(--above-switches,94px)}
+@media(max-width:960px){
+  .stage .switch-bar{left:8px;bottom:62px;max-width:calc(100% - 16px);padding:6px 8px}
+  .stage .switch-row{gap:6px 10px}
+  .stage .cam-bar{right:8px;bottom:10px}
+  .stage :is(.manifold-hud,.multimeter-hud){bottom:var(--above-switches,230px);max-height:calc(100% - var(--above-switches,230px) - 204px);overflow:auto}
+  .stage .hud-toast{top:196px;width:max-content;max-width:calc(100% - 18px)}
+  .stage:has(#steps-body:not([hidden])) .toolbox-tray{visibility:hidden}
+}

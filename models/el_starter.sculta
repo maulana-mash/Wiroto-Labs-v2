@@ -1,0 +1,31 @@
+# Automotive pre-engagement starter motor in mm. Shaft axis +Z.
+pivot("origin")
+
+# --- 1. MOTOR YOKE, BRUSH END FRAME, THROUGH-BOLTS & DRIVE-END NOSE ---
+body_motor = cyl(47,118,at=(0,0,-22),segs=52) | mat("black",color=(.06,.10,.15),metallic=0.09,roughness=.32)
+body_end = revolve([(0,-101),(28,-101),(35,-97),(47,-91),(49,-88),(49,-81),(0,-81)],segs=48) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+body_rims = pipe(49,47.2,6,at=(0,0,-75),segs=44) | array(2,(0,0,104)) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+body_ties = cyl(3,142,at=(0,0,-21),segs=12) | add(cyl(5.2,5,at=(0,0,-92),segs=6)) | radial(6,r=49.5) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+body_nose = revolve([(12.5,37),(49,37),(50,42),(49,47),(38,51),(31,73),(26,78),(12.5,78),(12.5,37)],segs=44) | mat("alloy",color=(.76,.82,.89),metallic=0.65,roughness=.32)
+body_lugs = box(28,33,11,at=(54,0,43)) | bevel(vertical,7,segs=3) | cut(cyl(6,16,at=(56,0,43),segs=20)) | radial(2,r=0) | rot(0,0,22) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+body_ribs = extrude2d([(26,0),(47,0),(31,27),(26,27)],-2,2) | rot(90,0,0) | move(0,0,47) | radial(8,r=0) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+
+# --- 2. SOLENOID SWITCH (SEATED CLEANLY ABOVE YOKE, ZERO INTERPENETRATION) ---
+solenoid_shell = cyl(20.5,83,at=(0,70.5,-6),segs=36) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+solenoid_ring = pipe(21.5,20.6,5,at=(0,70.5,-44),segs=32) | array(2,(0,0,76)) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+solenoid_cap = cyl(20,13,at=(0,70.5,-54),segs=32) | mat("black",color=(.06,.10,.15),metallic=0.09,roughness=.32)
+# Shift-lever actuator bridge connecting solenoid nose to drive-end housing
+solenoid_bridge = box(28,28,18,at=(0,50,39)) | bevel(vertical,5,segs=3) | add(cyl(20.5,10,at=(0,70.5,40.5),segs=28)) | mat("alloy",color=(.76,.82,.89),metallic=0.65,roughness=.32)
+# Terminal B (battery +), Terminal M (motor field), and Terminal 50 (ignition start spade)
+solenoid_B = cyl(4,24,at=(0,80,-72),segs=14) | add(cyl(8,7,at=(0,80,-65),segs=6)) | mat("copper",color=(.92,.40,.12),metallic=0.65,roughness=.32)
+solenoid_M = cyl(4,20,at=(0,60,-70),segs=14) | add(cyl(8,7,at=(0,60,-65),segs=6)) | mat("copper",color=(.92,.40,.12),metallic=0.65,roughness=.32)
+solenoid_50 = box(7,2,16,at=(14,70.5,-67)) | mat("gold",color=(.9,.64,.24),metallic=0.65,roughness=.32)
+# Braided copper field strap from Terminal M cleanly into top field grommet on motor yoke
+solenoid_strap = tube([(0,60,-77),(0,55,-80),(0,49,-74),(0,47,-64)],r=2.8,segs=10) | mat("copper",color=(.92,.40,.12),metallic=0.65,roughness=.32)
+
+# --- 3. BENDIX OVERRUNNING CLUTCH & DRIVE PINION ---
+pinion_shaft = cyl(10,77,at=(0,0,77),segs=24) | mat("steel",color=(.57,.68,.76),metallic=0.65,roughness=.32)
+# Stepped Bendix overrunning clutch barrel + shift-fork collar groove (clear of shaft bore)
+pinion_clutch = revolve([(10.3,78),(16,78),(16,80),(13.5,80.5),(13.5,83),(19,83.5),(19,90.5),(10.3,90.5),(10.3,78)],segs=36) | mat("iron",color=(.20,.28,.36),metallic=0.65,roughness=.32)
+pinion_gear = gear(11,m=3.2,h=19,bore=10.3) | move(0,0,100) | mat("gold",color=(.9,.64,.24),metallic=0.65,roughness=.32)
+pinion_clip = pipe(13,10.3,4,at=(0,0,111.5),segs=24) | mat("alloy",color=(.76,.82,.89),metallic=0.65,roughness=.32)

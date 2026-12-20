@@ -1,0 +1,61 @@
+# Selectable synchromesh spur gear trainer, +Z shafts. Dimensions in mm, module 8.
+# Only one pair is shown at a time. Forward centres +/-112 (56 teeth total).
+# Reverse: 12 + 2*6 + 32 = 56. The idler is centred at X = -40.
+pivot("origin")
+
+# Gear web with six lightening holes. The bore seats on the common boss.
+def blank(n) = gear(n,m=8,h=28,bore=20) | cut(cyl((4*n-30)*0.23,34,segs=12) | radial(6,r=2*n+5))
+def driver(n) = blank(n) | move(-112,0,0) | mat("input",color=(0.91,0.48,0.09),metallic=0.63,roughness=0.3)
+def driven(n) = blank(n) | move(112,0,0) | mat("driven",color=(0.055,0.48,0.41),metallic=0.55,roughness=0.3)
+
+# Naming suffix = tooth count. Gear 3 and reverse share the 32-tooth wheel.
+input_g14 = driver(14)
+input_g19 = driver(19)
+input_g24 = driver(24)
+input_g28 = driver(28)
+input_g31 = driver(31)
+input_g12 = driver(12)
+output_g42 = driven(42)
+output_g37 = driven(37)
+output_g32 = driven(32)
+output_g28 = driven(28)
+output_g25 = driven(25)
+
+# Input shaft, retaining collar, support ball bearing, circlip and timing stripe.
+input_shaft = revolve([(0,-52),(12,-52),(14,-49),(14,-23),(23,-21),(23,-14),(20,-14),(20,14),(24,14),(24,20),(21,23),(14,23),(14,31),(12,33),(0,33)],segs=36) | move(-112,0,0) | mat("steel",color=(0.57,0.66,0.75),metallic=0.76,roughness=0.27)
+input_key = box(6,5,28,at=(-112,14,-37)) | mat("key",color=(0.26,0.34,0.41),metallic=0.62,roughness=0.32)
+_ib_outer = pipe(32,26,12,at=(-112,0,-38),segs=40)
+_ib_inner = pipe(20,14.2,12,at=(-112,0,-38),segs=36)
+_ib_balls = sphere(3.4,segs=12) | move(23,0,-38) | radial(10,r=0) | move(-112,0,0)
+input_bearing = _ib_outer | add(_ib_inner) | add(_ib_balls) | mat("bearing",color=(0.44,0.52,0.60),metallic=0.82,roughness=0.22)
+input_circlip = (pipe(19,14.2,2.4,at=(0,0,24.8),segs=32) | cut(box(12,6,6,at=(18,0,24.8)))) | move(-112,0,0) | mat("key",color=(0.26,0.34,0.41),metallic=0.62,roughness=0.32)
+input_index = box(5,11,1.2,at=(-112,29.5,14.6)) | mat("index",color=(0.92,0.92,0.84),metallic=0.18,roughness=0.38)
+
+# Reverse idler gear on bronze needle bush with thrust washers. Only active for R.
+counter_gear = gear(6,m=8,h=28,bore=11.5) | move(-40,0,0) | mat("reverse",color=(0.63,0.71,0.79),metallic=0.71,roughness=0.26)
+counter_bush = pipe(11.3,9.2,27,at=(-40,0,0),segs=28) | add(pipe(16,9.2,1.6,at=(-40,0,-15.2),segs=28)) | add(pipe(16,9.2,1.6,at=(-40,0,15.2),segs=28)) | mat("brass",color=(0.83,0.58,0.2),metallic=0.75,roughness=0.29)
+counter_pin = cyl(9,46,at=(-40,0,-3),segs=24) | add(cyl(12,4,at=(-40,0,18),segs=24)) | mat("key",color=(0.26,0.34,0.41),metallic=0.62,roughness=0.32)
+counter_cap = cyl(6,3,at=(-40,0,21),segs=6) | mat("brass",color=(0.83,0.58,0.2),metallic=0.75,roughness=0.29)
+
+# Free wheel on a bronze bush, tapered synchronizer cone, brass baulk ring & face dogs.
+output_bush = revolve([(14,-22),(23,-22),(23,-14),(20,-14),(20,14),(24,14),(24,23),(14,23),(14,-22)],segs=36) | move(112,0,0) | mat("brass",color=(0.83,0.58,0.2),metallic=0.75,roughness=0.29)
+output_cone = revolve([(23.2,14.2),(27.5,14.2),(25.2,21.5),(23.2,21.5),(23.2,14.2)],segs=40) | move(112,0,0) | mat("steel",color=(0.57,0.66,0.75),metallic=0.78,roughness=0.24)
+output_synchro = (pipe(30.5,26.2,4.8,at=(0,0,20.2),segs=40) | add(box(3.2,2.4,4.2,at=(31.2,0,20.2)) | radial(18,r=0))) | move(112,0,0) | mat("brass",color=(0.86,0.64,0.22),metallic=0.78,roughness=0.26)
+output_dogs = box(8,6,11,at=(28,0,19.5)) | radial(12,r=0) | move(112,0,0) | mat("key",color=(0.26,0.34,0.41),metallic=0.62,roughness=0.32)
+output_index = box(6,18,1.2,at=(112,43,14.6)) | mat("index",color=(0.92,0.92,0.84),metallic=0.18,roughness=0.38)
+
+# Splined output shaft, synchromesh strut keys, rear ball bearing & sliding sleeve.
+hub_shaft = cyl(13.8,121,at=(112,0,22.5),segs=36) | mat("steel",color=(0.57,0.66,0.75),metallic=0.76,roughness=0.27)
+hub_splines = box(4,4,54,at=(15,0,55)) | radial(12,r=0) | move(112,0,0) | mat("key",color=(0.26,0.34,0.41),metallic=0.62,roughness=0.32)
+# 3 synchromesh strut keys + twin energizer wire springs inside hub
+hub_keys = (box(6,4.5,16,at=(21,0,36)) | radial(3,r=0) | add(pipe(19.5,18.2,1.6,at=(0,0,29.5),segs=36)) | add(pipe(19.5,18.2,1.6,at=(0,0,42.5),segs=36))) | move(112,0,0) | mat("brass",color=(0.83,0.58,0.2),metallic=0.75,roughness=0.29)
+# Output shaft rear support ball bearing (stays inside z<=83)
+_ob_outer = pipe(32,26,12,at=(112,0,72),segs=40)
+_ob_inner = pipe(20,14.2,12,at=(112,0,72),segs=36)
+_ob_balls = sphere(3.4,segs=12) | move(23,0,72) | radial(10,r=0) | move(112,0,0)
+hub_bearing = _ob_outer | add(_ob_inner) | add(_ob_balls) | mat("bearing",color=(0.44,0.52,0.60),metallic=0.82,roughness=0.22)
+_sleeve = revolve([(17.2,26),(34,26),(36,28),(36,32),(31,33),(31,39),(36,40),(36,44),(34,46),(17.2,46),(17.2,26)],segs=48)
+hub_sleeve = _sleeve | move(112,0,0) | mat("sleeve",color=(0.2,0.39,0.68),metallic=0.63,roughness=0.25)
+hub_teeth = box(8,6,9,at=(28,0,21.5)) | radial(12,r=0) | rot(0,0,15) | move(112,0,0) | mat("steel",color=(0.57,0.66,0.75),metallic=0.76,roughness=0.27)
+hub_band = pipe(32,31,5,at=(112,0,36),segs=48) | mat("brass",color=(0.83,0.58,0.2),metallic=0.75,roughness=0.29)
+hub_index = box(5,12,1,at=(112,26,46.5)) | mat("index",color=(0.92,0.92,0.84),metallic=0.18,roughness=0.38)

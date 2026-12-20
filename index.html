@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wiroto Labs</title>
+  <link rel="icon" type="image/png" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./src/styles/fonts.css" />
+  <link rel="stylesheet" href="./src/styles/loader.css" />
+
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="stylesheet" href="./src/styles/diagnosis.css" />
+  <link rel="stylesheet" href="./src/styles/labs.css" />
+  <link rel="stylesheet" href="./src/styles/workbench.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js",
+        "three/addons/environments/RoomEnvironment.js": "./vendor/RoomEnvironment.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Precision Workshop Loading Screen Motion -->
+  <div id="wl-boot-loader" class="wl-boot-loader" role="status" aria-live="polite" aria-label="Memuat Wiroto Labs">
+    <div class="wl-loader-card">
+      <div class="wl-dial-wrap">
+        <svg class="wl-dial-svg" viewBox="0 0 168 168" aria-hidden="true">
+          <g class="wl-gear-ring" opacity="0.28">
+            <circle cx="84" cy="84" r="76" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4 6" />
+            <circle cx="84" cy="84" r="68" fill="none" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="14 8" />
+          </g>
+          <g class="wl-dial-ticks">
+            <line x1="84" y1="22" x2="84" y2="27" transform="rotate(-125 84 84)" />
+            <line x1="84" y1="22" x2="84" y2="26" transform="rotate(-93.75 84 84)" />
+            <line x1="84" y1="22" x2="84" y2="27" transform="rotate(-62.5 84 84)" />
+            <line x1="84" y1="22" x2="84" y2="26" transform="rotate(-31.25 84 84)" />
+            <line x1="84" y1="22" x2="84" y2="27" transform="rotate(0 84 84)" />
+            <line x1="84" y1="22" x2="84" y2="26" transform="rotate(31.25 84 84)" />
+            <line x1="84" y1="22" x2="84" y2="27" transform="rotate(62.5 84 84)" />
+            <line class="is-redline" x1="84" y1="22" x2="84" y2="26" transform="rotate(93.75 84 84)" />
+            <line class="is-redline" x1="84" y1="22" x2="84" y2="27" transform="rotate(125 84 84)" />
+          </g>
+          <g transform="rotate(145 84 84)">
+            <circle class="wl-arc-track" cx="84" cy="84" r="50" stroke-dasharray="218.17 314.16" />
+            <circle class="wl-arc-redline" cx="84" cy="84" r="50" stroke-dasharray="36 314.16" stroke-dashoffset="-182" />
+            <circle id="wl-arc-progress" class="wl-arc-progress" cx="84" cy="84" r="50" />
+          </g>
+          <g id="wl-needle-group" class="wl-needle-group">
+            <line x1="84" y1="38" x2="84" y2="28" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" />
+            <circle cx="84" cy="36" r="2.6" fill="#1d4ed8" />
+          </g>
+        </svg>
+        <div class="wl-dial-core">
+          <img src="./assets/logo.png" alt="Wiroto Labs" class="wl-dial-logo" />
+        </div>
+      </div>
+
+      <div class="wl-brand-block">
+        <div class="wl-brand-title">Wiroto Labs</div>
+        <div class="wl-brand-sub">v2.0 · Virtual Automotive Lab</div>
+      </div>
+
+      <div class="wl-telemetry-bar">
+        <div class="wl-telemetry-row">
+          <span id="wl-loader-status" class="wl-telemetry-status">INISIALISASI WORKBENCH</span>
+          <span id="wl-loader-pct" class="wl-telemetry-pct">18%</span>
+        </div>
+        <div class="wl-bar-track">
+          <div id="wl-bar-fill" class="wl-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact transition veil untuk pindah ke modul GLB berat -->
+  <div id="wl-stage-veil" class="wl-stage-veil" hidden aria-hidden="true" aria-live="polite">
+    <svg class="wl-mini-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" opacity="0.22" />
+      <path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round" />
+    </svg>
+    <span id="wl-veil-text">Memuat model 3D...</span>
+  </div>
+
+  <div class="app-layout">
+    <button id="btn-sidebar-reopen" class="sidebar-reopen" type="button" hidden title="Buka panel modul" aria-label="Buka panel modul">
+      <img src="./assets/logo.png" alt="" class="sidebar-reopen-logo" />
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+    <!-- SIDEBAR: daftar modul -->
+    <aside class="sidebar">
+      <div class="brand">
+        <button id="btn-brand-toggle" class="brand-toggle" type="button" aria-expanded="true" title="Lipat / Buka panel navigasi">
+          <img src="./assets/logo.png" alt="Wiroto Labs Logo" class="brand-logo" />
+          <span class="brand-title">Wiroto Labs</span>
+          <svg class="brand-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="module-nav-list" class="module-nav" aria-label="Modul praktik"></nav>
+
+
+      <div class="sidebar-foot">
+        <button id="btn-toggle-sfx" class="icon-btn is-active" type="button" title="Efek suara" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+        </button>
+        <button id="btn-toggle-lofi" class="icon-btn" type="button" title="Musik lofi" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </button>
+        <span class="foot-note">v2.0</span>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="workbench-main">
+      <header class="topbar">
+        <div class="title-group">
+          <span id="active-fig-badge" class="fig-badge">01</span>
+          <h2 id="active-module-title" class="module-title">Rangkaian Sekring</h2>
+        </div>
+
+        <div class="status-group">
+          <span id="status-battery" class="status-pill is-warn" title="Status Aki">
+            <span class="status-dot"></span>Aki
+          </span>
+          <span id="status-fuse" class="status-pill is-ok" title="Status sekring">
+            <span class="status-dot"></span>Sekring
+          </span>
+        </div>
+
+        <div class="action-group">
+          <button id="btn-auto-wire" class="btn btn-primary" type="button" title="Rangkai otomatis (contoh)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            <span>Demo</span>
+          </button>
+          <button id="btn-clear-wires" class="btn" type="button" title="Lepas semua kabel">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M19 6l-1 14H6L5 6" />
+            </svg>
+            <span>Reset</span>
+          </button>
+          <button id="btn-reset-fuses" class="btn" type="button" title="Ganti sekring yang putus">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="7" y="3" width="10" height="18" rx="2" />
+              <line x1="12" y1="7" x2="12" y2="17" />
+            </svg>
+            <span>Sekring</span>
+          </button>
+          <div class="env-dropdown-wrap">
+            <button id="btn-env-toggle" class="btn" type="button" title="Pilih suasana ruangan / background" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18" />
+                <path d="M5 21V7l7-4 7 4v14" />
+                <path d="M9 21v-6h6v6" />
+              </svg>
+              <span id="env-active-label">Suasana</span>
+            </button>
+            <div id="env-menu" class="env-menu" hidden>
+              <button class="env-option is-active" data-env="kelas_tkr" type="button">Bengkel Kelas TKR</button>
+              <button class="env-option" data-env="bengkel_mobil" type="button">Bengkel Mobil</button>
+              <button class="env-option" data-env="polos_putih" type="button">Polos Putih</button>
+              <button class="env-option" data-env="lapangan" type="button">Di Lapangan</button>
+            </div>
+          </div>
+          <button id="btn-open-guide-3d" class="btn btn-guide" type="button" title="Buka Panel Panduan & Inspeksi Komponen 3D (Multi-View)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>Inspeksi 3D</span>
+          </button>
+          <button id="btn-toggle-manifold" class="btn" type="button" title="Buka/Tutup HUD Manifold Gauge &amp; Suhu AC" hidden>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="8" cy="12" r="5" />
+              <circle cx="16" cy="12" r="5" />
+              <line x1="8" y1="12" x2="10" y2="9.5" />
+              <line x1="16" y1="12" x2="18.2" y2="10" />
+            </svg>
+            <span>Manifold</span>
+          </button>
+          <button id="btn-toggle-multimeter" class="btn" type="button" title="Buka/Tutup Multimeter Digital">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <rect x="8" y="5" width="8" height="4" rx="1" />
+              <circle cx="12" cy="14" r="3" />
+              <line x1="12" y1="14" x2="13.5" y2="12.5" />
+            </svg>
+            <span>Multimeter</span>
+          </button>
+          <button id="btn-exploded-view" class="btn" type="button" title="Tampilan exploded 3D (kabel di bawah komponen)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 12 12 17 22 12" />
+              <polyline points="2 17 12 22 22 17" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <details class="dx-drawer" open><summary>Diagnosis AC</summary>
+          <section id="diagnosis-panel" aria-label="Latihan diagnosis AC"></section>
+        </details>
+        <div id="scene-canvas-container" class="scene-canvas-container"></div>
+        <div id="diagnosis-status" aria-label="Kondisi sistem AC">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Smart Pin Hover Callout (readable at any camera distance) -->
+        <div id="pin-hover-tooltip" class="pin-hover-tooltip" hidden></div>
+
+        <!-- Toast pesan singkat -->
+        <div id="hud-toast" class="hud-toast" hidden>
+          <span id="hud-text"></span>
+          <button id="btn-cancel-pin" class="hud-x" type="button" title="Batal (Esc)" hidden>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Langkah praktik (lipat) -->
+        <div class="steps-panel" id="steps-panel">
+          <button id="btn-steps-toggle" class="steps-toggle" type="button" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span>Langkah</span>
+            <span id="checklist-counter" class="steps-count">0/0</span>
+          </button>
+          <div id="steps-body" class="steps-body" hidden>
+            <p id="module-description-text" class="steps-desc"></p>
+            <ul id="wiring-checklist-ul" class="checklist"></ul>
+          </div>
+        </div>
+
+        <!-- TOOLBOX PRAKTIK: DUAL-TAB PANEL (KABEL & MULTIMETER) DI KANAN ATAS + MINIMIZE -->
+        <section id="toolbox-tray" class="cable-tray toolbox-tray" aria-label="Toolbox Praktik">
+          <div class="toolbox-header-row">
+            <div class="toolbox-tabs" role="tablist" aria-label="Toolbox tabs">
+              <button id="tab-btn-wires" class="toolbox-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="toolbox-panel-wires">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 12h16" /><path d="M4 6h16" /><path d="M4 18h16" />
+                </svg>
+                <span>Kabel</span>
+              </button>
+              <button id="tab-btn-meter" class="toolbox-tab" type="button" role="tab" aria-selected="false" aria-controls="toolbox-panel-meter">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="2" width="14" height="20" rx="3" />
+                  <rect x="8" y="5" width="8" height="4" rx="1" />
+                  <circle cx="12" cy="14" r="3" />
+                  <line x1="12" y1="14" x2="13.5" y2="12.5" />
+                </svg>
+                <span>Meter</span>
+              </button>
+            </div>
+            <button id="btn-toolbox-minimize" class="toolbox-min-btn" type="button" title="Lipat / Buka Panel Kabel" aria-expanded="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="toolbox-body" class="toolbox-body">
+          <!-- PANEL 1: KABEL JUMPER -->
+          <div id="toolbox-panel-wires" class="toolbox-panel" role="tabpanel">
+            <div class="tray-head">
+              <span class="tray-title">Warna</span>
+              <div class="color-toggle" role="group" aria-label="Warna kabel">
+                <button id="btn-color-red" class="color-swatch swatch-red is-active" type="button" title="Merah"></button>
+                <button id="btn-color-black" class="color-swatch swatch-black" type="button" title="Hitam"></button>
+              </div>
+            </div>
+            <div id="wire-rack-items" class="tray-list"></div>
+          </div>
+
+          <!-- PANEL 2: MULTIMETER KONTROL -->
+          <div id="toolbox-panel-meter" class="toolbox-panel" role="tabpanel" hidden>
+            <div class="toolbox-meter-content">
+              <div class="meter-quick-group">
+                <button id="btn-tool-red-probe" class="btn btn-sm btn-probe-red" type="button" title="Pasang Probe Merah (+ V/Ω)">
+                  <span class="probe-dot probe-dot-red"></span>
+                  <span id="label-red-probe">Probe (+): Pasang</span>
+                </button>
+                <button id="btn-tool-black-probe" class="btn btn-sm btn-probe-black" type="button" title="Pasang Probe Hitam (- COM)">
+                  <span class="probe-dot probe-dot-black"></span>
+                  <span id="label-black-probe">Probe (COM): Pasang</span>
+                </button>
+              </div>
+              <div class="meter-quick-group">
+                <button id="btn-tool-clear-probes" class="btn btn-sm" type="button" title="Lepas kedua probe dari terminal">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  <span>Lepas Probe</span>
+                </button>
+                <button id="btn-tool-toggle-hud" class="btn btn-sm btn-primary" type="button" title="Tampilkan atau sembunyikan HUD floating">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <line x1="9" y1="3" x2="9" y2="21" />
+                  </svg>
+                  <span id="label-toggle-hud">Buka HUD</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <!-- FLOATING MULTIMETER HUD WIDGET -->
+        <aside id="multimeter-hud" class="multimeter-hud is-hidden" aria-label="Digital Multimeter HUD" hidden>
+          <div class="dmm-header">
+            <div class="dmm-branding">
+              <span class="dmm-badge">DIGITAL MULTIMETER</span>
+              <span class="dmm-model">CAT III 600V · TRUE RMS</span>
+            </div>
+            <div class="dmm-actions">
+              <button id="btn-dmm-minimize" class="dmm-icon-btn" type="button" title="Kecilkan/Besarkan Multimeter">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <button id="btn-dmm-close" class="dmm-icon-btn" type="button" title="Tutup Multimeter HUD">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="dmm-body" class="dmm-body">
+            <!-- DIGITAL LCD SCREEN -->
+            <div class="dmm-screen-bezel">
+              <div class="dmm-screen">
+                <div class="dmm-screen-top">
+                  <span id="dmm-sign-minus" class="dmm-sign" style="opacity: 0">-</span>
+                  <span id="dmm-cont-icon" class="dmm-cont-icon" style="opacity: 0">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                  </span>
+                  <span id="dmm-mode-ind" class="dmm-mode-text">DC</span>
+                </div>
+                <div class="dmm-screen-main">
+                  <span id="dmm-lcd-digits" class="dmm-digits">0,00</span>
+                  <span id="dmm-lcd-unit" class="dmm-unit">V</span>
+                </div>
+                <div class="dmm-screen-foot">
+                  <span class="dmm-range-text">AUTO RANGE · 4000 COUNTS</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROTARY FUNCTION SELECTOR (KNOB) -->
+            <div class="dmm-selector-group">
+              <span class="dmm-section-title">Fungsi Selektor</span>
+              <div class="dmm-dial-buttons" role="group" aria-label="Mode Multimeter">
+                <button class="dmm-dial-btn" data-dmm-mode="OFF" type="button" title="Matikan Multimeter">OFF</button>
+                <button class="dmm-dial-btn is-active" data-dmm-mode="V_DC" type="button" title="Tegangan DC (Volt)">V (DC)</button>
+                <button class="dmm-dial-btn" data-dmm-mode="OHM" type="button" title="Resistansi (Ohm)">Ω</button>
+                <button class="dmm-dial-btn" data-dmm-mode="CONTINUITY" type="button" title="Uji Kontinuitas (Buzzer)">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                </button>
+                <button class="dmm-dial-btn" data-dmm-mode="A_DC" type="button" title="Arus DC (Ampere)">A (DC)</button>
+              </div>
+            </div>
+
+            <!-- TERMINAL PROBE SLOTS & CONNECTED PIN CHIPS -->
+            <div class="dmm-probes-status">
+              <div class="dmm-probe-card dmm-probe-red">
+                <div class="dmm-probe-header">
+                  <span class="dmm-probe-tag probe-tag-red">+ V/Ω</span>
+                  <button id="btn-dmm-pick-red" class="btn-dmm-pick" type="button">Pilih Pin</button>
+                </div>
+                <div class="dmm-probe-pin-target">
+                  <span class="pin-hint-label">Pin:</span>
+                  <strong id="dmm-red-pin-name" class="dmm-pin-chip is-empty">Lepas</strong>
+                </div>
+              </div>
+
+              <div class="dmm-probe-card dmm-probe-black">
+                <div class="dmm-probe-header">
+                  <span class="dmm-probe-tag probe-tag-black">COM</span>
+                  <button id="btn-dmm-pick-black" class="btn-dmm-pick" type="button">Pilih Pin</button>
+                </div>
+                <div class="dmm-probe-pin-target">
+                  <span class="pin-hint-label">Pin:</span>
+                  <strong id="dmm-black-pin-name" class="dmm-pin-chip is-empty">Lepas</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="dmm-actions-foot">
+              <button id="btn-dmm-reset-probes" class="btn btn-sm" type="button">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <span>Lepas Kedua Probe</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- HUD MANIFOLD GAUGE & SUHU DIGITAL AC (KIRI BAWAH, DI ATAS BAR SAKLAR) -->
+        <aside id="manifold-hud" class="manifold-hud" aria-label="HUD Manifold Gauge dan Suhu AC" hidden>
+          <div class="mfg-header">
+            <div class="mfg-brand">
+              <span class="mfg-title">MANIFOLD GAUGE R134a</span>
+              <span id="mfg-status-pill" class="mfg-status-pill">STANDBY</span>
+            </div>
+            <div class="mfg-win-btns">
+              <button id="btn-mfg-minimize" class="dmm-icon-btn" type="button" title="Kecilkan/Besarkan HUD Manifold">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <button id="btn-mfg-close" class="dmm-icon-btn" type="button" title="Tutup HUD Manifold">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="mfg-body" class="mfg-body">
+            <!-- DUAL ANALOG + DIGITAL MANIFOLD GAUGES (LOW & HIGH) -->
+            <div class="mfg-gauges-grid">
+              <!-- LOW PRESSURE GAUGE (0 - 120 PSI) -->
+              <div class="mfg-gauge-card mfg-gauge-low">
+                <div class="mfg-gauge-top">
+                  <span class="mfg-side-tag tag-low">LOW SIDE</span>
+                  <span class="mfg-side-sub">Suction</span>
+                </div>
+                <div class="mfg-dial-wrap">
+                  <svg class="mfg-dial-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" fill="#0b1526" stroke="#2563eb" stroke-width="5" />
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <!-- Scale arc (-135deg to +135deg) -->
+                    <path d="M 28.9 91.1 A 44 44 0 1 1 91.1 91.1" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+                    <!-- Normal operating zone (22 - 42 PSI) -->
+                    <path d="M 18.8 45.0 A 44 44 0 0 1 39.2 21.2" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" />
+                    <text x="60" y="42" text-anchor="middle" fill="#60a5fa" font-size="9" font-weight="800" font-family="JetBrains Mono, monospace">LOW</text>
+                    <text x="60" y="52" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="JetBrains Mono, monospace">psi / bar</text>
+                    <text x="27" y="88" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">0</text>
+                    <text x="22" y="54" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">30</text>
+                    <text x="60" y="23" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">60</text>
+                    <text x="98" y="54" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">90</text>
+                    <text x="91" y="88" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">120</text>
+                    <g id="mfg-needle-low" transform="rotate(-135 60 60)">
+                      <line x1="60" y1="66" x2="60" y2="20" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" />
+                    </g>
+                    <circle cx="60" cy="60" r="4.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
+                  </svg>
+                </div>
+                <div class="mfg-readout">
+                  <strong id="mfg-low-psi" class="mfg-psi-val">0,0 PSI</strong>
+                  <span id="mfg-low-bar" class="mfg-bar-val">0,00 bar</span>
+                </div>
+              </div>
+
+              <!-- HIGH PRESSURE GAUGE (0 - 500 PSI) -->
+              <div class="mfg-gauge-card mfg-gauge-high">
+                <div class="mfg-gauge-top">
+                  <span class="mfg-side-tag tag-high">HIGH SIDE</span>
+                  <span class="mfg-side-sub">Discharge</span>
+                </div>
+                <div class="mfg-dial-wrap">
+                  <svg class="mfg-dial-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" fill="#1f0d14" stroke="#dc2626" stroke-width="5" />
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#7f1d1d" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path d="M 28.9 91.1 A 44 44 0 1 1 91.1 91.1" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+                    <!-- Normal operating zone (175 - 245 PSI) -->
+                    <path d="M 38.0 21.9 A 44 44 0 0 1 60.0 16.0" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" />
+                    <text x="60" y="42" text-anchor="middle" fill="#f87171" font-size="9" font-weight="800" font-family="JetBrains Mono, monospace">HIGH</text>
+                    <text x="60" y="52" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="JetBrains Mono, monospace">psi / bar</text>
+                    <text x="27" y="88" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">0</text>
+                    <text x="23" y="54" text-anchor="middle" fill="#cbd5e1" font-size="7" font-weight="700" font-family="JetBrains Mono, monospace">125</text>
+                    <text x="60" y="23" text-anchor="middle" fill="#cbd5e1" font-size="7" font-weight="700" font-family="JetBrains Mono, monospace">250</text>
+                    <text x="97" y="54" text-anchor="middle" fill="#cbd5e1" font-size="7" font-weight="700" font-family="JetBrains Mono, monospace">375</text>
+                    <text x="89" y="88" text-anchor="middle" fill="#cbd5e1" font-size="7" font-weight="700" font-family="JetBrains Mono, monospace">500</text>
+                    <g id="mfg-needle-high" transform="rotate(-135 60 60)">
+                      <line x1="60" y1="66" x2="60" y2="20" stroke="#f87171" stroke-width="2.6" stroke-linecap="round" />
+                    </g>
+                    <circle cx="60" cy="60" r="4.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
+                  </svg>
+                </div>
+                <div class="mfg-readout">
+                  <strong id="mfg-high-psi" class="mfg-psi-val">0,0 PSI</strong>
+                  <span id="mfg-high-bar" class="mfg-bar-val">0,00 bar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SIGHT GLASS & COMPRESSOR RPM BAR -->
+            <div class="mfg-sight-row">
+              <div class="mfg-sight-left">
+                <span id="mfg-sight-dot" class="mfg-sight-lens"></span>
+                <div>
+                  <span class="mfg-sight-label">Sight Glass R134a</span>
+                  <strong id="mfg-sight-state" class="mfg-sight-val">Diam (Static)</strong>
+                </div>
+              </div>
+              <div class="mfg-rpm-box">
+                <span class="mfg-sight-label">Poros kompresor</span>
+                <strong id="mfg-rpm-val" class="mfg-rpm-num">0 RPM</strong>
+              </div>
+            </div>
+
+            <!-- 3-ZONE DIGITAL TEMPERATURE DISPLAY (T1, T2, T3) -->
+            <div class="mfg-temp-grid">
+              <div class="mfg-temp-cell">
+                <span class="mfg-temp-tag">T1 AMBIENT</span>
+                <strong id="mfg-temp-t1" class="mfg-temp-num is-t1">31,5°C</strong>
+              </div>
+              <div class="mfg-temp-cell">
+                <span class="mfg-temp-tag">T2 RETURN</span>
+                <strong id="mfg-temp-t2" class="mfg-temp-num is-t2">28,0°C</strong>
+              </div>
+              <div class="mfg-temp-cell">
+                <span class="mfg-temp-tag">T3 VENT OUT</span>
+                <strong id="mfg-temp-t3" class="mfg-temp-num is-t3">27,0°C</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Saklar -->
+        <section id="switches-control-list" class="switch-bar" aria-label="Saklar"></section>
+
+        <!-- Kamera -->
+        <div class="cam-bar" role="group" aria-label="Kamera">
+          <button class="cam-btn is-active" data-cam="front" type="button" title="Tampak depan">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+            </svg>
+          </button>
+          <button class="cam-btn" data-cam="isometric" type="button" title="Isometrik">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l9 5v10l-9 5-9-5V7z" /><path d="M12 22V12l9-5" /><path d="M12 12L3 7" />
+            </svg>
+          </button>
+          <button class="cam-btn" data-cam="drive" type="button" title="Fokus penggerak AC" aria-label="Fokus penggerak AC" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 5h10a7 7 0 1 1 0 14H7A7 7 0 0 1 7 5Z"/>
+              <circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/>
+            </svg>
+          </button>
+          <button class="cam-btn" data-cam="battery" type="button" title="Fokus Aki">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="18" height="12" rx="2" /><line x1="22" y1="11" x2="22" y2="15" />
+              <line x1="6" y1="13" x2="10" y2="13" /><line x1="14" y1="13" x2="17" y2="13" /><line x1="15.5" y1="11.5" x2="15.5" y2="14.5" />
+            </svg>
+          </button>
+          <span class="cam-sep"></span>
+          <button id="btn-board-theme" class="cam-btn" type="button" title="Ganti warna papan trainer (Kuning SMK / Putih SMK)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18" />
+              <path d="M12 7l6 3" />
+              <path d="M12 12l6 3" />
+            </svg>
+          </button>
+          <button id="btn-toggle-labels" class="cam-btn is-active" type="button" title="Label pin">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+              <circle cx="7" cy="7" r="1.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- PANEL PANDUAN & INSPEKSI KOMPONEN 3D (MULTI-VIEW) -->
+        <section id="inspector-modal" class="inspector-modal" aria-label="Panel Panduan dan Inspeksi Komponen 3D" hidden>
+          <div class="inspector-card">
+            <header class="inspector-header">
+              <div class="inspector-header-top">
+                <div class="inspector-title-wrap">
+                  <span class="inspector-badge">PANDUAN &amp; MULTI-VIEW 3D</span>
+                  <div>
+                    <h3 id="inspector-active-title" class="inspector-title">Lampu Kepala (Headlamp H4)</h3>
+                    <p id="inspector-active-subtitle" class="inspector-sub">Unit Lampu Utama Kotak Lensa Kaca Beralur &amp; Soket H4 3-Pin</p>
+                  </div>
+                </div>
+
+                <div class="inspector-cat-switch" role="tablist" aria-label="Kategori Komponen 3D">
+                  <button class="insp-cat-btn is-active" data-insp-cat="bodi" type="button">Kelistrikan Bodi (5)</button>
+                  <button class="insp-cat-btn" data-insp-cat="ac" type="button">Sistem AC Mobil (8)</button>
+                </div>
+
+                <button id="btn-close-inspector" class="btn inspector-close-btn" type="button" title="Tutup Panel Panduan (Esc)">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  <span>Tutup</span>
+                </button>
+              </div>
+
+              <div id="inspector-comp-tabs" class="inspector-tabs" role="tablist" aria-label="Pilih komponen 3D"></div>
+            </header>
+
+            <div class="inspector-body">
+              <div id="inspector-stage-container" class="inspector-stage">
+                <div id="inspector-view-badge" class="inspector-view-badge">Tampilan Perspektif 3D Interaktif</div>
+                <div id="mechanical-status" role="status" hidden></div>
+                <div class="inspector-stage-hint">Seret untuk memutar · Gulir untuk memperbesar</div>
+              </div>
+
+              <aside class="inspector-aside">
+                <section class="insp-section assembly-controls">
+                  <label class="insp-check">
+                    <input type="checkbox" id="insp-chk-explode" />
+                    <span>Tampilan terurai (Exploded)</span>
+                  </label>
+                  <div class="insp-control" id="insp-spacing" hidden>
+                    <label for="insp-spacing-range"><span>Jarak antarbagian</span><strong id="insp-spacing-val">100%</strong></label>
+                    <input id="insp-spacing-range" type="range" min="10" max="100" value="100" step="5" />
+                  </div>
+                  <label class="insp-check">
+                    <input type="checkbox" id="insp-chk-wire" />
+                    <span>Wireframe</span>
+                  </label>
+                  <label class="insp-check">
+                    <input type="checkbox" id="insp-chk-labels" checked />
+                    <span>Garis penanda</span>
+                  </label>
+                </section>
+                <section class="insp-section" id="mechanical-panel" hidden>
+                  <h4 class="insp-heading">Fokus bagian</h4>
+                  <div class="mechanical-parts" role="group" aria-label="Bagian yang ditampilkan"></div>
+                  <div class="mechanical-drive" hidden>
+                    <h4 class="insp-heading">Demo kopling</h4>
+                    <div class="insp-views-grid" role="group" aria-label="Mode kopling">
+                      <button class="insp-view-btn" type="button" data-drive="off">Berhenti</button>
+                      <button class="insp-view-btn" type="button" data-drive="free">Bebas</button>
+                      <button class="insp-view-btn" type="button" data-drive="coupled">Terhubung</button>
+                    </div>
+                    <p aria-live="polite"></p>
+                  </div>
+                </section>
+                <section class="insp-section">
+                  <h4 class="insp-heading">Enam Sudut Pandang (Multi-View)</h4>
+                  <div class="insp-views-grid">
+                    <button class="insp-view-btn" data-insp-view="front" type="button">Depan</button>
+                    <button class="insp-view-btn" data-insp-view="back" type="button">Belakang</button>
+                    <button class="insp-view-btn" data-insp-view="left" type="button">Kiri</button>
+                    <button class="insp-view-btn" data-insp-view="right" type="button">Kanan</button>
+                    <button class="insp-view-btn" data-insp-view="top" type="button">Atas</button>
+                    <button class="insp-view-btn" data-insp-view="bottom" type="button">Bawah</button>
+                  </div>
+                  <button id="btn-insp-perspective" class="insp-view-btn insp-view-persp is-active" data-insp-view="perspective" type="button">
+                    Perspektif 3D Interaktif
+                  </button>
+                </section>
+
+                <section class="insp-section">
+                  <h4 class="insp-heading">Kontrol Model 3D</h4>
+                  <div class="insp-control">
+                    <label for="insp-scale-range">
+                      <span>Skala model</span>
+                      <strong id="insp-scale-val">1,00×</strong>
+                    </label>
+                    <input id="insp-scale-range" type="range" min="0.75" max="1.25" step="0.01" value="1" />
+                  </div>
+                  <div class="insp-control">
+                    <label for="insp-lens-range">
+                      <span>Kejernihan lensa</span>
+                      <strong id="insp-lens-val">0,32</strong>
+                    </label>
+                    <input id="insp-lens-range" type="range" min="0.08" max="0.65" step="0.01" value="0.32" />
+                  </div>
+                </section>
+
+                <section class="insp-section">
+                  <h4 class="insp-heading">Dimensi ilustratif &amp; spesifikasi</h4>
+                  <div id="inspector-dimensions-box" class="insp-dim-box"></div>
+                </section>
+
+                <section class="insp-section">
+                  <h4 class="insp-heading">Fungsi Pin &amp; Terminal</h4>
+                  <div id="inspector-pins-list" class="insp-pins-list"></div>
+                </section>
+
+                <section class="insp-section">
+                  <h4 class="insp-heading">Panduan Praktik &amp; Cara Kerja</h4>
+                  <ol id="inspector-guide-steps" class="insp-guide-list"></ol>
+                  <p id="inspector-usage-note" class="insp-note"></p>
+                </section>
+
+                <section class="insp-section insp-section-last">
+                  <h4 class="insp-heading">Bagian yang Dimodelkan</h4>
+                  <div id="inspector-pills-list" class="insp-pills"></div>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <section id="lab-workspace" class="lab-workspace" hidden aria-label="Ruang praktikum"></section>
+  </div>
+
+  <script type="module" src="./src/start.js"></script>
+</body>
+</html>

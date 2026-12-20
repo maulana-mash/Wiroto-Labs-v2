@@ -1,0 +1,42 @@
+# Dry single-plate clutch. Dimensions in mm. Shaft +Z, pedal pushes toward -Z.
+pivot("origin")
+
+# Flywheel, recessed machined friction face (2 mm thick, zero thin-wall), starter ring & crank bolts.
+_fly = revolve([(17,-54),(62,-54),(67,-50),(116,-50),(122,-46),(122,-27),(112,-27),(109,-27),(66,-27),(62,-35),(17,-35),(17,-54)],segs=72)
+_seats = cyl(4.5,25,at=(0,0,-40),segs=12) | radial(6,r=116)
+wheel_body = _fly | cut(_seats) | mat("iron",color=(0.29,0.36,0.43),metallic=0.72,roughness=0.34)
+wheel_ring = gear(96,m=2.8,h=14,bore=122.2) | move(0,0,-38) | mat("steel",color=(0.57,0.65,0.71),metallic=0.8,roughness=0.28)
+wheel_face = pipe(107,69,2,at=(0,0,-26),segs=72) | mat("ground",color=(0.76,0.80,0.84),metallic=0.86,roughness=0.24)
+wheel_bolts = cyl(6.5,5,at=(0,0,-32.5),segs=6) | radial(6,r=36) | mat("zinc",color=(0.75,0.65,0.41),metallic=0.7,roughness=0.3)
+wheel_index = box(5,13,1.2,at=(0,113,-26.4)) | mat("index",color=(0.98,0.52,0.09),metallic=0.15,roughness=0.32)
+
+# Steel carrier, segmented facings on both sides and twelve copper rivets.
+_slots = box(18,31,12,at=(46,0,-20)) | bevel(vertical,3,segs=2) | radial(6,r=0)
+plate_web = pipe(102,21,3,at=(0,0,-20),segs=72) | cut(_slots) | mat("web",color=(0.13,0.38,0.47),metallic=0.62,roughness=0.32)
+_grooves = box(46,2.6,16,at=(87,0,-20)) | radial(12,r=0)
+_rivets = cyl(2.7,16,at=(0,0,-20),segs=10) | radial(12,r=87) | rot(0,0,15)
+_faces = pipe(105,69,3.4,at=(0,0,-23.25),segs=72) | add(pipe(105,69,3.4,at=(0,0,-16.75),segs=72))
+plate_facing = _faces | cut(_grooves) | cut(_rivets) | mat("lining",color=(0.29,0.20,0.15),metallic=0.08,roughness=0.83)
+plate_rivets = cyl(2.5,8.8,at=(0,0,-20),segs=10) | radial(12,r=87) | rot(0,0,15) | mat("copper",color=(0.8,0.39,0.12),metallic=0.68,roughness=0.29)
+# Six tangential helical damper springs. Six turns per window.
+plate_springs = tube([(46+5*cos(i*pi/5),i*0.5-15,-20+5*sin(i*pi/5)) for i in range(61)],r=1.8,segs=8) | radial(6,r=0) | mat("amber",color=(0.96,0.52,0.09),metallic=0.51,roughness=0.29)
+_broach = box(4,2.6,38,at=(14,0,-14)) | radial(12,r=0)
+plate_hub = revolve([(13,-30),(22,-30),(22,-25),(32,-24),(32,-16),(23,-14),(23,-4),(20,0),(13,0),(13,-30)],segs=48) | cut(_broach) | mat("hub",color=(0.55,0.64,0.73),metallic=0.78,roughness=0.25)
+plate_shaft = cyl(12.8,111,at=(0,0,28.5),segs=36) | add(box(3,2.3,48,at=(14,0,-3)) | radial(12,r=0)) | mat("driven",color=(0.06,0.49,0.43),metallic=0.52,roughness=0.32)
+
+# Clamped face at -15. Outer cover seats cleanly at -25 without intersecting flywheel body.
+pressure_disc = revolve([(68,-15),(106,-15),(106,-6),(102,-3),(85,-3),(82,0),(70,0),(68,-3),(68,-15)],segs=64) | mat("ground",color=(0.76,0.80,0.84),metallic=0.86,roughness=0.24)
+_cover = revolve([(111,-25),(122,-25),(122,-20.5),(115,-19.5),(111,7),(102,15),(81,15),(78,12),(81,9),(99,9),(105,4),(110,-22.5),(111,-25)],segs=72)
+_vents = box(45,38,26,at=(108,0,-5)) | bevel(vertical,4,segs=2) | radial(6,r=0) | rot(0,0,30)
+pressure_cover = _cover | cut(_vents) | mat("blue",color=(0.08,0.29,0.56),metallic=0.42,roughness=0.28)
+pressure_bolts = cyl(5.6,5,at=(0,0,-18),segs=6) | radial(6,r=116) | mat("zinc",color=(0.75,0.65,0.41),metallic=0.7,roughness=0.3)
+pressure_seat = pipe(85,73,3.8,at=(0,0,17),segs=72) | mat("iron",color=(0.29,0.36,0.43),metallic=0.72,roughness=0.34)
+_finger = extrude2d([(24,-3),(75,-11),(75,11),(24,3)],-1.6,1.6) | rot(0,14,0) | move(0,0,35)
+pressure_fingers = _finger | radial(18,r=0) | mat("spring",color=(0.71,0.76,0.82),metallic=0.73,roughness=0.28)
+
+# Release bearing seated cleanly behind diaphragm finger tips (z=30.9..43, zero finger clash), carrier & fork.
+bearing_race = revolve([(19,30.9),(34,30.9),(37,33.5),(37,40.5),(34,43),(19,43),(19,30.9)],segs=56) | mat("steel",color=(0.57,0.65,0.71),metallic=0.8,roughness=0.28)
+bearing_sleeve = revolve([(17,43.1),(32,43.1),(32,48),(26,48),(26,59),(32,59),(32,63),(20,63),(20,69),(17,69),(17,43.1)],segs=48) | mat("carbon",color=(0.09,0.13,0.18),metallic=0.46,roughness=0.46)
+_fork = box(68,81,10,at=(23,0,53.5)) | bevel(vertical,8,segs=3) | cut(cyl(28,16,at=(0,0,53.5),segs=48)) | cut(box(28,54,16,at=(-10,0,53.5)))
+_arm = extrude2d([(47,-26),(79,-14),(126,-10),(132,0),(126,10),(79,14),(47,26)],48.5,58.5) | cut(cyl(5,16,at=(119,0,54),segs=20))
+bearing_fork = _fork | add(_arm) | rot(0,0,-23) | mat("ochre",color=(0.91,0.47,0.08),metallic=0.54,roughness=0.31)

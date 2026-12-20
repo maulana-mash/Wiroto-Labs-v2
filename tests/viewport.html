@@ -1,0 +1,39 @@
+<!doctype html><html lang="id"><meta charset="UTF-8"><title>Wiroto Labs • Uji layar</title>
+<style>body{margin:8px;background:#dbe7ee;font:14px system-ui}iframe{display:block; border:0;background:white;margin:8px auto;transform-origin:center top}button,select{padding:6px}#stats{margin:4px;text-align:center}</style>
+<label>Tampilan <select id="page">
+<option value="fig00">00 Dasar &amp; Multimeter</option><option value="ac04">Diagnosis</option><option value="service">Servis AC05</option>
+<option value="inspect">Inspeksi</option><option value="starter">Starter</option><option value="charging">Alternator</option><option value="ignition">Pengapian</option>
+<option value="engine_stand">EN01 Mesin Bensin</option><option value="k5">Kijang 5K</option><option value="k3ve">Avanza K3-VE</option>
+<option value="diesel2l">2L / 2L-T</option><option value="2kd">2KD-FTV</option>
+<option value="brake">Rem</option><option value="clutch">Kopling</option><option value="gearbox">Transmisi</option>
+</select></label>
+<select id="size" aria-label="Ukuran">
+<option>360x800</option><option>390x844</option><option>768x1024</option><option>844x390</option><option>1280x720</option>
+</select>
+<div id="stats"></div><iframe title="Uji layar Wiroto"></iframe>
+<script>
+const page=document.querySelector('#page'),size=document.querySelector('#size'),frame=document.querySelector('iframe'),stats=document.querySelector('#stats');
+let start=0,loaded=0,prev=0,count=0;
+function resize(){
+ const [w,h]=size.value.split('x').map(Number);
+ frame.width=w;frame.height=h;
+ frame.style.transform='scale('+Math.min(1,(innerHeight-95)/h,(innerWidth-30)/w)+')';
+}
+function openPage(){
+ start=performance.now();loaded=0;
+ frame.src='../index.html'+(page.value==='inspect'?'?inspect=ac_compressor':page.value?'?module='+page.value:'');
+}
+frame.onload=()=>{loaded=performance.now()-start;};
+function sample(now){
+ count++;
+ if(now-prev>=1000){
+  const doc=frame.contentDocument;
+  const over=Array.from(doc.querySelectorAll('body,main,section,.svc-grid,.svc-layout,.dx-test,.dx-case,.dx-head,.lab-tabs,.lab-rows,.svc-card,.topbar,.dx-outcome')).filter(n=>n.clientWidth && n.scrollWidth>n.clientWidth+2).map(n=>n.className||n.tagName);
+  const gpu=frame.contentWindow.automotiveBenchApp?.scene3D.renderer.info.memory;
+  stats.textContent='Muat '+Math.round(loaded)+' ms · '+Math.round(count*1000/(now-prev))+' FPS (rAF) · Luapan horizontal '+(over.join(',')||'tidak ada')+(gpu?' · Geometri '+gpu.geometries+' · Tekstur '+gpu.textures:'');
+  prev=now;count=0;
+ }
+ requestAnimationFrame(sample);
+}
+size.onchange=resize;page.onchange=openPage;window.onresize=resize;resize();openPage();requestAnimationFrame(sample);
+</script></html>

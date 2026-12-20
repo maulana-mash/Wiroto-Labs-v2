@@ -1,0 +1,13 @@
+_orchestrator/
+_archive/
+.github/
+.git/
+debug.log
+*.log
+*.bat
+serve.py
+LANJUTKAN.md
+RANCANGAN-P4.md
+STANDAR-3D.md
+models/
+tools/

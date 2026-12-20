@@ -1,0 +1,69 @@
+# Hydraulic disc brake assembly in mm. +Z is wheel axle axis, +Y is up.
+pivot("origin")
+
+# --- 1. MASTER CYLINDER, HOLLOW RESERVOIR, PUSHROD & BRAKE LINE ---
+_mc_bore = revolve([(0,-48),(16,-48),(17,-46),(17,-20),(19,-18),(19,16),(16,18),(16,44),(14,47),(0,47)],segs=40) | rot(0,90,0) | move(-172,22,-28)
+_mc_flange = box(10,56,42,at=(-216,22,-28)) | bevel(vertical,4.5,segs=2) | cut(cyl(4.2,16,axis=x,at=(-216,42,-28),segs=16)) | cut(cyl(4.2,16,axis=x,at=(-216,2,-28),segs=16))
+_mc_boss = cyl(10,14,axis=y,at=(-190,38,-28),segs=24) | add(cyl(10,14,axis=y,at=(-156,38,-28),segs=24))
+master_body = _mc_bore | add(_mc_flange) | add(_mc_boss) | mat("alloy",color=(0.68,0.74,0.79),metallic=0.76,roughness=0.30)
+
+# Translucent reservoir hollowed out so brake fluid sits cleanly inside without volumetric clash
+master_fluid = box(58,19,24,at=(-174,55.5,-28)) | bevel(vertical,3.5,segs=2) | mat("fluid",color=(0.88,0.62,0.14),metallic=0.05,roughness=0.22)
+_res_outer = box(68,36,34,at=(-174,61,-28)) | bevel(vertical,5,segs=3)
+_res_inner = box(61,32,27,at=(-174,62,-28)) | bevel(vertical,3.5,segs=2)
+master_reservoir = _res_outer | cut(_res_inner) | mat("glass",color=(0.80,0.92,0.96),metallic=0.04,roughness=0.16,alpha=0.42)
+_seam = box(69,2,35,at=(-174,61,-28)) | bevel(vertical,1,segs=3) | cut(box(64,5,30,at=(-174,61,-28)))
+master_band = _seam | add(box(16,2,2,at=(-157,69,-10.5))) | add(box(16,2,2,at=(-157,53,-10.5))) | mat("polymer",color=(0.52,0.65,0.72),roughness=0.42)
+master_cap = cyl(15,9,axis=y,at=(-174,83,-28),segs=32) | add(box(72,7,38,at=(-174,80,-28)) | bevel(vertical,3,segs=2)) | mat("dark",color=(0.11,0.15,0.19),metallic=0.12,roughness=0.62)
+
+# Animated pushrod + clevis yoke (slides along +X with pedal force)
+_rod = cyl(5.5,50,axis=x,at=(-242,22,-28),segs=20)
+_clevis = box(18,18,16,at=(-268,22,-28)) | bevel(vertical,2,segs=2) | cut(box(14,8,20,at=(-272,22,-28))) | cut(cyl(3.8,22,axis=y,at=(-270,22,-28),segs=16))
+master_stem = _rod | add(_clevis) | mat("input",color=(0.88,0.58,0.16),metallic=0.48,roughness=0.34)
+
+# Outlet hex fitting at master cylinder + banjo bolt & crush washers cleanly on caliper piston boss (clear of guide pins!)
+_mc_nut = cyl(8.5,11,axis=x,at=(-123,22,-28),segs=6)
+_banjo = cyl(8.5,10,axis=y,at=(96,35,-35),segs=20) | add(cyl(6.5,6,axis=y,at=(96,42,-35),segs=6))
+master_fittings = _mc_nut | add(_banjo) | mat("brass",color=(0.80,0.52,0.16),metallic=0.80,roughness=0.26)
+# Smooth brake hose arc connecting master outlet to caliper hydraulic cylinder banjo (peak Y = 142.2 mm)
+_hosepath = [(-120+108*(1-cos(pi*i/48)),22+13*i/48+109.49*sin(pi*i/48),-28-7*i/48-9*sin(pi*i/48)) for i in range(49)]
+master_hose = tube(_hosepath,r=4.2,segs=12) | mat("rubber",color=(0.07,0.09,0.11),metallic=0.05,roughness=0.84)
+
+# --- 2. VENTILATED CROSS-DRILLED BRAKE ROTOR & HUB (rotates around Z) ---
+_face_a = pipe(121,58,6,at=(0,0,-7),segs=64)
+_face_b = pipe(121,58,6,at=(0,0,7),segs=64)
+_holes = (cyl(3.2,24,segs=12) | radial(12,r=98)) | add(cyl(2.8,24,segs=12) | radial(12,r=78) | rot(0,0,15))
+rotor_disc = (_face_a | add(_face_b)) | cut(_holes) | mat("steel",color=(0.64,0.71,0.77),metallic=0.76,roughness=0.28)
+rotor_vanes = box(54,4,7.8,at=(88,0,0)) | radial(18,r=0) | mat("dark",color=(0.20,0.26,0.32),metallic=0.58,roughness=0.42)
+rotor_hat = revolve([(26,-12),(57.8,-12),(57.8,-9),(57.8,18),(54,23),(28,23),(28,31),(25,32),(18,32),(18,-10),(26,-12)],segs=56) | mat("cast",color=(0.26,0.32,0.38),metallic=0.62,roughness=0.40)
+rotor_studs = cyl(5.5,14,at=(0,0,29),segs=16) | add(cyl(8.5,4,at=(0,0,24),segs=6)) | radial(5,r=40) | mat("brass",color=(0.80,0.52,0.16),metallic=0.80,roughness=0.26)
+rotor_mark = box(6,44,0.8,at=(0,89,10.4)) | mat("input",color=(0.94,0.55,0.12),metallic=0.18,roughness=0.35)
+
+# --- 3. INNER & OUTER BRAKE PADS (clamp along Z toward rotor) ---
+_pad_back = extrude2d([(-14,-44),(14,-40),(20,0),(14,40),(-14,44),(-20,0)],-2.5,2.5) | move(94,0,0)
+_pad_face = extrude2d([(-12,-40),(12,-36),(17,0),(12,36),(-12,40),(-17,0)],-2.75,2.75) | cut(box(38,3.2,8,at=(0,0,0))) | move(94,0,0)
+pads_innerBack = _pad_back | move(0,0,-19.5) | mat("dark",color=(0.16,0.20,0.25),metallic=0.55,roughness=0.42)
+pads_innerFace = _pad_face | move(0,0,-14.25) | mat("friction",color=(0.38,0.30,0.26),metallic=0.06,roughness=0.84)
+pads_outerBack = _pad_back | move(0,0,19.5) | mat("dark",color=(0.16,0.20,0.25),metallic=0.55,roughness=0.42)
+pads_outerFace = _pad_face | move(0,0,14.25) | mat("friction",color=(0.38,0.30,0.26),metallic=0.06,roughness=0.84)
+
+# --- 4. FLOATING CALIPER, PISTON, GUIDE PINS, ACCORDION BOOTS & BLEEDER ---
+# Radial clearance around the 121 mm disc. Neither slider crosses the rotor.
+_clearance = cyl(123,46,segs=128)
+_pinholes = cyl(6.4,100,at=(119,56,0),segs=24) | add(cyl(6.4,100,at=(119,-56,0),segs=24))
+_top = box(34,114,68,at=(126,0,0)) | bevel(vertical,13,segs=6)
+_window = box(54,40,44,at=(129,0,0)) | bevel(vertical,8,segs=4)
+_ears = cyl(11.8,66,at=(119,56,0),segs=36) | add(cyl(11.8,66,at=(119,-56,0),segs=36))
+_jaw = extrude2d([(66,-20),(70,-36),(88,-49),(118,-59),(133,-45),(139,-18),(139,18),(133,45),(118,59),(88,49),(70,36),(66,20)],23,35) | bevel(vertical,7,segs=4)
+_slot = box(45,32,32,at=(79,0,31)) | bevel(vertical,13,segs=6)
+_outer = _jaw | cut(_slot)
+_inner = (_jaw | move(0,0,-58)) | add(cyl(30,22,at=(96,0,-35),segs=48)) | cut(cyl(25.4,40,at=(96,0,-31),segs=48))
+caliper_body = _top | add(_ears) | add(_inner) | add(_outer) | cut(_window) | cut(_clearance) | cut(_pinholes) | mat("paint",color=(0.68,0.74,0.79),metallic=0.54,roughness=0.31)
+caliper_piston = revolve([(0,-45.8),(23,-45.8),(25,-43.5),(25,-34),(22,-32),(22,-23),(18,-23),(18,-42),(0,-42)],segs=48) | move(96,0,0) | mat("steel",color=(0.56,0.63,0.70),metallic=0.82,roughness=0.24)
+_slider = cyl(6,77,at=(119,56,0),segs=24) | add(cyl(9.5,7,at=(119,56,-41),segs=6)) | add(cyl(8,5,at=(119,56,37.5),segs=6))
+caliper_pins = _slider | add(_slider | move(0,-112,0)) | mat("alloy",color=(0.34,0.40,0.46),metallic=0.72,roughness=0.24)
+# Ribbed rubber accordion dust boots seated cleanly at z=-37.4..-33.1 outside caliper ears (clear of pins & rotor)
+_boot = revolve([(6.4,-37.4),(9.2,-37.4),(9.8,-36.6),(8.6,-35.9),(9.8,-35.2),(8.6,-34.5),(9.8,-33.8),(9.2,-33.1),(6.4,-33.1),(6.4,-37.4)],segs=28) | move(119,56,0)
+caliper_boots = _boot | add(_boot | move(0,-112,0)) | mat("rubber",color=(0.07,0.09,0.11),metallic=0.05,roughness=0.84)
+caliper_clip = tube([(88,-34,35.2),(88,-34,38),(104,-23,38),(110,-16,38),(110,16,38),(104,23,38),(88,34,38),(88,34,35.2)],r=1.7,segs=12) | mat("brass",color=(0.8,0.58,0.28),metallic=0.72,roughness=0.3)
+caliper_bleeder = cyl(5.5,11,axis=y,at=(132,57.5,-25),segs=6) | add(cyl(3.2,8,axis=y,at=(132,65,-25),segs=16)) | mat("brass",color=(0.80,0.52,0.16),metallic=0.80,roughness=0.26)

@@ -1,0 +1,311 @@
+/* src/styles/loader.css — Precision Automotive Workshop Loading Motion */
+.wl-boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: #eef2f6;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.92) 0%, rgba(238, 242, 246, 0.96) 58%, #dce4ee 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  color: #0f172a;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.wl-boot-loader.is-exiting {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0) scale(1.012);
+  pointer-events: none;
+}
+
+.wl-boot-loader[hidden] {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.wl-loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  width: min(360px, calc(100vw - 32px));
+}
+
+.wl-dial-wrap {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  place-items: center;
+}
+
+.wl-dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wl-gear-ring {
+  transform-origin: 84px 84px;
+  animation: wl-gear-spin 20s linear infinite;
+}
+
+.wl-dial-ticks line {
+  stroke: rgba(15, 23, 42, 0.34);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.wl-dial-ticks line.is-redline {
+  stroke: #dc2626;
+  opacity: 0.85;
+}
+
+.wl-arc-track {
+  fill: none;
+  stroke: rgba(15, 23, 42, 0.12);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+
+.wl-arc-progress {
+  fill: none;
+  stroke: #1d4ed8;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 314.16;
+  stroke-dashoffset: 314.16;
+  transition: stroke-dashoffset 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wl-arc-redline {
+  fill: none;
+  stroke: #dc2626;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.78;
+}
+
+.wl-needle-group {
+  transform-origin: 84px 84px;
+  transform: rotate(-125deg);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.wl-dial-core {
+  position: relative;
+  z-index: 2;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
+  box-shadow:
+    0 10px 24px -6px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: grid;
+  place-items: center;
+  animation: wl-core-enter 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wl-dial-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+.wl-brand-block {
+  text-align: center;
+  animation: wl-text-rise 0.52s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wl-brand-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  line-height: 1.12;
+}
+
+.wl-brand-sub {
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.wl-telemetry-bar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow:
+    0 8px 20px -10px rgba(15, 23, 42, 0.12),
+    0 1px 3px rgba(15, 23, 42, 0.05);
+  animation: wl-text-rise 0.52s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wl-telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.wl-telemetry-status {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-telemetry-pct {
+  font-variant-numeric: tabular-nums;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+.wl-bar-track {
+  height: 4px;
+  width: 100%;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.09);
+  overflow: hidden;
+}
+
+.wl-bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #1e40af 0%, #1d4ed8 55%, #0284c7 100%);
+  transform: scaleX(0.18);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Compact Stage Transition Veil untuk pindah modul berat (GLB AC05 / EN01) */
+.wl-stage-veil {
+  position: fixed;
+  top: 66px;
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 85;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  box-shadow:
+    0 12px 26px -8px rgba(15, 23, 42, 0.16),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.wl-stage-veil.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 640px) {
+  .wl-stage-veil {
+    top: auto;
+    bottom: max(130px, calc(env(safe-area-inset-bottom) + 122px));
+    left: 50%;
+    right: auto;
+    transform: translate3d(-50%, 8px, 0);
+  }
+  .wl-stage-veil.is-visible {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.wl-stage-veil[hidden] {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.wl-mini-spinner {
+  width: 15px;
+  height: 15px;
+  animation: wl-gear-spin 0.9s linear infinite;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+@keyframes wl-gear-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wl-core-enter {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wl-text-rise {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 420px) {
+  .wl-loader-card {
+    padding: 20px 18px;
+    gap: 16px;
+  }
+  .wl-dial-wrap {
+    width: 156px;
+    height: 156px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-gear-ring,
+  .wl-mini-spinner,
+  .wl-dial-core,
+  .wl-brand-block,
+  .wl-telemetry-bar {
+    animation: none !important;
+  }
+  .wl-boot-loader,
+  .wl-arc-progress,
+  .wl-needle-group,
+  .wl-bar-fill,
+  .wl-stage-veil {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,50 @@
+﻿<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Puli AC | Wiroto Labs</title>
+<!-- LICENSE_TEXT -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151b;color:#f3f6fa;font:15px Arial,sans-serif}main{max-width:1240px;margin:auto;padding:4vh 4vw}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}b,small{font:600 12px monospace;letter-spacing:1.5px;color:#6de1c9}h1{font-size:clamp(25px,3vw,40px);letter-spacing:-1px;margin:12px 0}p,footer{color:#aab9c8;line-height:1.5;margin:0}section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 15px}article{min-width:0;background:radial-gradient(ellipse at center,#354452,#1b242e 73%);border:1px solid #33404c;border-radius:16px;overflow:hidden}h2{font-size:21px;margin:22px 24px 6px}article p{margin:0 24px;font-size:14px}canvas{width:100%;height:min(48vh,38vw);display:block;touch-action:none;cursor:grab}aside{padding:16px 24px;border-top:1px solid #394552;font:14px monospace;color:#c4d2df}button{background:#222e39;border:1px solid #40515e;border-radius:8px;padding:10px 14px;color:inherit;cursor:pointer}button:hover,button.on{background:#75e0ca;color:#102128}footer{font-size:13px}@media(max-width:680px){section{grid-template-columns:1fr}canvas{height:36vh}nav{gap:4px}button{padding:9px}}
+</style>
+<main><header><div><b>WIROTO LABS &nbsp; / &nbsp; STUDI 3D</b><h1>Puli kompresor AC</h1><p>Diameter 108 mm &nbsp; · &nbsp; 3 alur sabuk &nbsp; · &nbsp; 6 lubang Ø16 mm</p></div>
+<nav><button id=iso>Perspektif</button><button id=front>Depan</button><button id=side>Samping</button><button id=wire>Wireframe</button></nav></header>
+<section><article><h2><small>01 &nbsp;</small> Three.js murni</h2><p>Dua profil putar dan satu pelat berlubang</p><canvas></canvas><aside></aside></article>
+<article><h2><small>02 &nbsp;</small> Sculta</h2><p>Satu profil putar dengan enam potongan silinder</p><canvas></canvas><aside></aside></article></section>
+<footer><span>Seret untuk memutar kedua model. Gulir untuk memperbesar.</span><span>Ukuran ilustratif · Material dan cahaya identik</span></footer></main>
+<script type=module>
+const url=s=>URL.createObjectURL(new Blob([s],{type:'text/javascript'}));
+const core=url(atob('CORE64')),T=await import(url(atob('MODULE64').replaceAll('./three.core.min.js',core)));
+const mat=new T.MeshStandardMaterial({color:0xb7c7d6,metalness:.62,roughness:.34});
+function three(){
+ const group=new T.Group();
+ function turn(profile){
+ const pts=[...profile,profile[0]].map(([x,y])=>new T.Vector2(x,y));
+ group.add(new T.Mesh(new T.LatheGeometry(pts,128),mat))}
+ turn([[9,-14],[14,-14],[16,-12],[16,16],[14,18],[9,18]]);
+ turn([[42,-13],[44,-15],[53,-15],[54,-14],[54,-12],[50,-10],[50,-8],[54,-6],[54,-4],[50,-2],[50,0],[54,2],[54,4],[50,6],[50,8],[54,10],[54,14],[53,15],[44,15],[42,13]]);
+ const plate=new T.Shape();plate.absarc(0,0,42,0,2*Math.PI,false);
+ function hole(x,y,r){let p=new T.Path();p.absarc(x,y,r,0,2*Math.PI,true);plate.holes.push(p)}
+ hole(0,0,16);
+ for(let i=0;i<6;i++)hole(30*Math.cos(i*Math.PI/3),30*Math.sin(i*Math.PI/3),8);
+ const g=new T.ExtrudeGeometry(plate,{depth:10,curveSegments:64,bevelEnabled:false});
+ group.add(new T.Mesh(g.translate(0,0,-5).rotateX(-Math.PI/2),mat));return group
+}
+function sculta(){
+ const b=Uint8Array.from(atob('GLB64'),c=>c.charCodeAt(0)).buffer,n=new DataView(b).getUint32(12,true);
+ const j=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),p=j.meshes[0].primitives[0],g=new T.BufferGeometry();
+ function attr(i){const a=j.accessors[i],v=j.bufferViews[a.bufferView],k=a.type==='VEC3'?3:1,C={5126:Float32Array,5123:Uint16Array,5125:Uint32Array}[a.componentType];return new T.BufferAttribute(new C(b,28+n+(v.byteOffset||0)+(a.byteOffset||0),k*a.count),k)}
+ g.setAttribute('position',attr(p.attributes.POSITION));g.setAttribute('normal',attr(p.attributes.NORMAL));g.setIndex(attr(p.indices));return new T.Mesh(g.scale(1000,1000,1000),mat)
+}
+let x=.92,y=-.38,zoom=1;
+const views=[three(),sculta()].map((model,i)=>{
+ const canvas=document.querySelectorAll('canvas')[i],r=new T.WebGLRenderer({canvas,alpha:true,antialias:true}),s=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,1000);
+ r.setPixelRatio(Math.min(devicePixelRatio,2));cam.position.z=252;s.add(model,new T.HemisphereLight(0xe1efff,0x707584,1.1));
+ for(const [a,b,c,color,intensity] of [[-4,6,3,0xfff5e2,3],[4,1,2,0xc3dcff,2],[-2,2,-4,0xffffff,4]]){let l=new T.DirectionalLight(color,intensity);l.position.set(a,b,c);s.add(l)}
+ canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){x+=e.movementY*.009;y+=e.movementX*.009;draw()}};
+ canvas.onwheel=e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom*Math.exp(-e.deltaY*.001),.6,3);draw()};
+ return ()=>{const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.zoom=zoom*Math.min(1,w/h);cam.updateProjectionMatrix();model.rotation.set(x,y,0,'YXZ');r.render(s,cam);canvas.nextElementSibling.textContent=(mat.wireframe?r.info.render.lines/3:r.info.render.triangles).toLocaleString('id-ID')+' segitiga'+'  /  '+r.info.render.calls+' draw call'+(r.info.render.calls>1?'s':'')}
+});
+function draw(){views.forEach(f=>f())}
+for(const [id,a,b] of [['iso',.92,-.38],['front',Math.PI/2,0],['side',0,0]])document.getElementById(id).onclick=()=>{x=a;y=b;zoom=1;draw()};
+document.getElementById('wire').onclick=function(){mat.wireframe=this.classList.toggle('on');draw()};
+window.onresize=draw;draw();
+</script></html>
+
