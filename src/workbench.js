@@ -64,10 +64,14 @@ export function mountWorkbench(host,id){
     action(get('#fault'),'fault','Gangguan',job?()=>choose(1):null);
   }
   action(get('#clear,#restart,#ch03-reset,#en-reset'),'reset','Reset');
-  actions.append(env);
-  const envBtn=env.querySelector('button');
-  envBtn.setAttribute('aria-label','Suasana');
-  envBtn.insertAdjacentHTML('beforeend','<span>Suasana</span>');
+  if (env) {
+    actions.append(env);
+    const envBtn=env.querySelector('button');
+    if (envBtn) {
+      envBtn.setAttribute('aria-label','Suasana');
+      envBtn.insertAdjacentHTML('beforeend','<span>Suasana</span>');
+    }
+  }
   for(const [key,page] of Object.entries(pages)){
     const b=action(null,key,titles[key],()=>open(stage.dataset.panel===key?null:key));
     buttons[key]=b;

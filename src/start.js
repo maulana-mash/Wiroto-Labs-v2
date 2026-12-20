@@ -1,9 +1,11 @@
 import { bindSidebarToggle, highlightUnifiedNav, renderUnifiedNav, resolveModuleItem } from './shell.js';
 import { workshopAudio } from './audio/workshopAudio.js';
 import { createLoadingController } from './ui/loadingScreen.js';
+import { mountSettingsModal } from './ui/settingsModal.js';
 
 const loader = createLoadingController();
 workshopAudio.bindGlobalSidebar();
+const settingsModal = mountSettingsModal();
 
 const params = new URLSearchParams(location.search);
 const navEl = document.getElementById('module-nav-list');
@@ -48,6 +50,10 @@ async function openModule(rawId, { inspect = null, updateUrl = true } = {}) {
   const seq = ++switchSeq;
   const item = resolveModuleItem(rawId || 'fig00');
   activeId = item.id;
+  settingsModal.setModule(item.id);
+  window.dispatchEvent(new CustomEvent('wiroto:module-change', {
+    detail: { id: item.id, code: item.code, title: item.title, kind: item.kind },
+  }));
   workshopAudio.stopAllLoops();
   const isHeavyGlb = item.kind === 'service' || item.id === 'engine_stand' || item.kind === 'electrical';
   if (booted) {

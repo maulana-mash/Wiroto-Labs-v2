@@ -41,6 +41,7 @@ class AutomotiveBenchApp {
     this.solver = new CircuitSolver(this.activeModule);
     this.sound = new SoundEngine();
     this.sound.setEffectsEnabled(workshopAudio.sfxEnabled);
+    this.sound.setSfxVolume(workshopAudio.sfxVolume);
     this.multimeter = new MultimeterEngine();
     this.activeProbePicking = null; // 'red' | 'black' | null
 
@@ -348,12 +349,13 @@ class AutomotiveBenchApp {
           btnEnvToggle.setAttribute('aria-expanded', 'false');
         }
       }, sig);
-      window.addEventListener('wiroto:env-change', (e) => {
-        const preset = e.detail?.preset || getSavedEnv();
-        this._syncEnvMenuUI(preset);
-        this.scene3D.setEnvironmentPreset(preset);
-      }, sig);
     }
+    window.addEventListener('wiroto:env-change', (e) => {
+      const preset = e.detail?.preset || getSavedEnv();
+      this._syncEnvMenuUI(preset);
+      this.scene3D.setEnvironmentPreset(preset);
+      this.toast(`Suasana: ${ENV_PRESETS[preset].label}`);
+    }, sig);
 
     document.querySelectorAll('[data-cam]').forEach((btn) => {
       on(btn, 'click', () => {
@@ -404,7 +406,12 @@ class AutomotiveBenchApp {
     on(this.elBtnColorBlack, 'click', () => this._setWireColor('black'));
 
     window.addEventListener('wiroto:audio-change', (e) => {
-      if (!document.hidden) this.sound.setEffectsEnabled(Boolean(e.detail?.sfx));
+      if (!document.hidden) {
+        this.sound.setEffectsEnabled(Boolean(e.detail?.sfx));
+        if (typeof e.detail?.sfxVolume === 'number') {
+          this.sound.setSfxVolume(e.detail.sfxVolume);
+        }
+      }
     }, { signal: this._abort.signal });
 
     document.addEventListener('visibilitychange', () => {
@@ -415,6 +422,7 @@ class AutomotiveBenchApp {
         this.sound.setEffectsEnabled(false);
       } else {
         this.sound.setEffectsEnabled(workshopAudio.sfxEnabled);
+        this.sound.setSfxVolume(workshopAudio.sfxVolume);
       }
     }, { signal: this._abort.signal });
 

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./src/styles/diagnosis.css" />
   <link rel="stylesheet" href="./src/styles/labs.css" />
   <link rel="stylesheet" href="./src/styles/workbench.css" />
+  <link rel="stylesheet" href="./src/styles/settings.css" />
   <script type="importmap">
     {
       "imports": {
@@ -61,7 +62,7 @@
 
       <div class="wl-brand-block">
         <div class="wl-brand-title">Wiroto Labs</div>
-        <div class="wl-brand-sub">v2.0 · Virtual Automotive Lab</div>
+        <div class="wl-brand-sub">v2.4.0 · Virtual Automotive Lab</div>
       </div>
 
       <div class="wl-telemetry-bar">
@@ -110,20 +111,19 @@
 
 
       <div class="sidebar-foot">
-        <button id="btn-toggle-sfx" class="icon-btn is-active" type="button" title="Efek suara" aria-pressed="true">
+        <button id="btn-toggle-sfx" class="icon-btn is-active" type="button" title="Efek suara" aria-label="Aktif atau matikan efek suara" aria-pressed="true">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
           </svg>
         </button>
-        <button id="btn-toggle-lofi" class="icon-btn" type="button" title="Musik lofi" aria-pressed="false">
+        <button id="btn-open-settings" class="icon-btn" type="button" title="Pengaturan" aria-label="Buka pengaturan" aria-haspopup="dialog" aria-controls="wl-settings-modal" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 18V5l12-2v13" />
-            <circle cx="6" cy="18" r="3" />
-            <circle cx="18" cy="16" r="3" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
-        <span class="foot-note">v2.0</span>
+        <span class="foot-note">v2.4.0</span>
       </div>
     </aside>
 
@@ -166,22 +166,6 @@
             </svg>
             <span>Sekring</span>
           </button>
-          <div class="env-dropdown-wrap">
-            <button id="btn-env-toggle" class="btn" type="button" title="Pilih suasana ruangan / background" aria-expanded="false">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 21h18" />
-                <path d="M5 21V7l7-4 7 4v14" />
-                <path d="M9 21v-6h6v6" />
-              </svg>
-              <span id="env-active-label">Suasana</span>
-            </button>
-            <div id="env-menu" class="env-menu" hidden>
-              <button class="env-option is-active" data-env="kelas_tkr" type="button">Bengkel Kelas TKR</button>
-              <button class="env-option" data-env="bengkel_mobil" type="button">Bengkel Mobil</button>
-              <button class="env-option" data-env="polos_putih" type="button">Polos Putih</button>
-              <button class="env-option" data-env="lapangan" type="button">Di Lapangan</button>
-            </div>
-          </div>
           <button id="btn-open-guide-3d" class="btn btn-guide" type="button" title="Buka Panel Panduan & Inspeksi Komponen 3D (Multi-View)">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />

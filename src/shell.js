@@ -154,57 +154,10 @@ export function bindSidebarToggle() {
 }
 
 export function renderEnvSelectorMarkup() {
-  const current = getSavedEnv();
-  return `<div class="env-dropdown-wrap global-env-wrap">
-    <button type="button" class="btn global-env-btn" aria-expanded="false" title="Ubah suasana ruangan">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
-      </svg>
-      <span class="global-env-label">${ENV_PRESETS[current].label}</span>
-    </button>
-    <div class="env-menu global-env-menu" hidden>
-      ${Object.values(ENV_PRESETS).map((p) => `<button class="env-option ${p.id === current ? 'is-active' : ''}" data-env="${p.id}" type="button">${p.label}</button>`).join('')}
-    </div>
-  </div>`;
+  // Pemilihan suasana dipusatkan di menu Pengaturan agar topbar desktop & HP tetap lega.
+  return '';
 }
 
-export function bindGlobalEnvMenus(root = document) {
-  const cleanups = [];
-  root.querySelectorAll('.global-env-wrap').forEach((wrap) => {
-    const btn = wrap.querySelector('.global-env-btn');
-    const menu = wrap.querySelector('.global-env-menu');
-    const label = wrap.querySelector('.global-env-label');
-    if (!btn || !menu) return;
-
-    const onDocClick = () => {
-      if (!menu.hidden) {
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    };
-
-    const onBtnClick = (e) => {
-      e.stopPropagation();
-      const open = menu.hidden;
-      menu.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-    };
-
-    btn.addEventListener('click', onBtnClick);
-    menu.querySelectorAll('.env-option').forEach((opt) => {
-      opt.addEventListener('click', () => {
-        const preset = setGlobalEnv(opt.dataset.env);
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
-        menu.querySelectorAll('.env-option').forEach((b) => b.classList.toggle('is-active', b.dataset.env === preset));
-        if (label) label.textContent = ENV_PRESETS[preset].label;
-      });
-    });
-    window.addEventListener('click', onDocClick);
-    cleanups.push(() => {
-      btn.removeEventListener('click', onBtnClick);
-      window.removeEventListener('click', onDocClick);
-    });
-  });
-  return () => cleanups.forEach((fn) => fn());
+export function bindGlobalEnvMenus() {
+  return () => {};
 }
